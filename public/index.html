@@ -19,7 +19,7 @@
     <div class="login-main">
       <form id="login-form" class="login-form">
         <h2>Sign in to TaigAYA</h2>
-        <p>Use your Taiga account.</p>
+        <p id="login-hint">Use your Taiga account.</p>
         <label for="username">Username or email</label>
         <input id="username" name="username" required autocomplete="username" autocapitalize="none" spellcheck="false">
         <label for="password">Password</label>
@@ -37,7 +37,7 @@
         <button type="button" id="my-projects" class="nav-item" aria-current="page"><span class="nav-icon grid-icon" aria-hidden="true"></span>My projects</button>
         <button type="button" id="my-profile" class="nav-item"><span class="nav-icon person-icon" aria-hidden="true"></span>My profile</button>
         <button type="button" id="people-nav" class="nav-item" hidden><span class="nav-icon person-icon" aria-hidden="true"></span><span id="people-nav-label">My team</span></button>
-        <button type="button" id="user-roles" class="nav-item" hidden><span class="nav-icon person-icon" aria-hidden="true"></span>User roles</button>
+        <button type="button" id="user-roles" class="nav-item" hidden><span class="nav-icon person-icon" aria-hidden="true"></span>Users &amp; teams</button>
         <button type="button" id="analytics-nav" class="nav-item" hidden><span class="nav-icon analytics-icon" aria-hidden="true"></span>Analytics</button>
       </nav>
       <div class="project-control" id="project-controls" hidden>
@@ -91,9 +91,12 @@
         <section id="people-page" hidden aria-labelledby="people-title">
           <div class="page-intro">
             <div><h1 id="people-title">My team</h1><p id="people-summary" class="muted"></p></div>
-            <label id="people-filter-label" class="form-field" hidden>Team<select id="people-filter">
-              <option value="all">All teams</option><option value="software">Software</option><option value="avionics">Avionics</option><option value="takshaon">Takshaon</option><option value="unassigned">No team</option>
-            </select></label>
+            <div class="page-actions">
+              <label id="people-filter-label" class="form-field" hidden>Team<select id="people-filter">
+                <option value="all">All teams</option><option value="unassigned">No team</option>
+              </select></label>
+              <button type="button" id="new-user" class="primary" hidden>Add user</button>
+            </div>
           </div>
           <div class="panel profile-settings">
             <p id="people-status" class="muted" role="status" hidden></p>
@@ -102,9 +105,20 @@
         </section>
         <section id="roles-page" hidden aria-labelledby="roles-title">
           <div class="page-intro">
-            <div><h1 id="roles-title">User roles</h1><p class="muted">Set a user's account role and team. Assign project roles under Project members.</p></div>
+            <div><h1 id="roles-title">Users &amp; teams</h1><p class="muted">Create teams and users, and set each account's role and team. Assign project roles under Project members.</p></div>
+            <button type="button" id="roles-new-user" class="primary">Add user</button>
           </div>
+          <section class="panel profile-settings teams-panel" aria-labelledby="teams-heading">
+            <div class="panel-title"><h2 id="teams-heading">Teams</h2><p class="muted" id="teams-summary"></p></div>
+            <ul id="teams-list" class="team-members"></ul>
+            <form id="team-create" class="account-role-controls">
+              <div class="form-field"><label for="team-create-name">New team name</label><input id="team-create-name" name="name" required maxlength="60" autocomplete="off"></div>
+              <button type="submit" class="secondary">Create team</button>
+            </form>
+            <p id="teams-feedback" role="status" class="muted" hidden></p>
+          </section>
           <div class="panel profile-settings">
+            <h2 class="panel-subtitle">Account role and team</h2>
             <form id="role-lookup" class="account-role-controls">
               <div class="form-field"><label for="role-username">Taiga username</label><input id="role-username" name="username" required maxlength="150" autocomplete="off"></div>
               <button type="submit" class="secondary">Find user</button>
@@ -118,7 +132,7 @@
             </form>
             <form id="account-team-edit" class="account-role-controls" hidden>
               <div class="form-field"><label for="account-team-choice">Team</label><select id="account-team-choice" name="team">
-                <option value="">No team</option><option value="software">Software</option><option value="avionics">Avionics</option><option value="takshaon">Takshaon</option>
+                <option value="">No team</option>
               </select></div>
               <button type="submit" class="primary" id="account-team-save">Save team</button>
             </form>
@@ -127,7 +141,7 @@
         </section>
         <section id="analytics-page" hidden aria-labelledby="analytics-title">
           <div class="page-intro">
-            <div><h1 id="analytics-title">Analytics</h1><p class="muted">Mission status, progress, and team workload.</p></div>
+            <div><h1 id="analytics-title">Analytics</h1><p class="muted" id="analytics-scope">Mission status, progress, and team workload.</p></div>
           </div>
           <div class="panel analytics-toolbar">
             <div class="analytics-filter">
@@ -286,6 +300,29 @@
       <textarea id="new-project-description" name="description" rows="3" maxlength="2000" required></textarea>
       <p id="project-error" class="error" role="alert" hidden></p>
       <div class="form-actions"><button type="button" class="quiet" data-close="project-dialog">Cancel</button><button type="submit" class="primary">Create project</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="user-dialog" aria-labelledby="user-heading">
+    <h2 id="user-heading">Add user</h2>
+    <p id="user-context" class="muted dialog-context"></p>
+    <form id="user-form" class="action-form">
+      <label for="new-user-name">Full name</label>
+      <input id="new-user-name" name="full_name" maxlength="36" required autocomplete="off">
+      <label for="new-user-username">Username</label>
+      <input id="new-user-username" name="username" maxlength="150" required pattern="[A-Za-z0-9_.\-]+" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <label for="new-user-email">Email</label>
+      <input id="new-user-email" name="email" type="email" maxlength="254" required autocomplete="off">
+      <label for="new-user-password">Starting password</label>
+      <input id="new-user-password" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password">
+      <div class="form-row" id="user-placement">
+        <div class="form-field"><label for="new-user-team">Team</label><select id="new-user-team" name="team"><option value="">No team</option></select></div>
+        <div class="form-field"><label for="new-user-role">TaigAYA role</label><select id="new-user-role" name="role">
+          <option value="developer">Developer</option><option value="team-lead">Team Lead</option><option value="admin">Admin</option>
+        </select></div>
+      </div>
+      <p id="user-error" class="error" role="alert" hidden></p>
+      <div class="form-actions"><button type="button" class="quiet" data-close="user-dialog">Cancel</button><button type="submit" class="primary">Create user</button></div>
     </form>
   </dialog>
 

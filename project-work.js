@@ -65,7 +65,7 @@ export async function assignedProject(call, id) {
 
 export function managesAssignments(project, user) {
   const role = project.roles?.find((entry) => entry.id === project.members?.find((member) => member.id === user.id)?.role);
-  return Boolean((user.teamLead && project.i_am_admin) || role?.name === teamRoles.get('project-lead').name);
+  return Boolean((user.can('projects.manageTeam') && project.i_am_admin) || role?.name === teamRoles.get('project-lead').name);
 }
 
 export async function createMission(call, user, projectId, body) {
@@ -96,7 +96,7 @@ export async function createMission(call, user, projectId, body) {
 }
 
 export async function createProject(call, user, body) {
-  if (!user.teamLead) throw new WorkError(403, 'Only team leads can create projects.');
+  if (!user.can('projects.create')) throw new WorkError(403, 'Your role cannot create projects.');
   const name = field(body?.name, 200);
   const description = field(body?.description, 2000);
   if (!name || !description) throw new WorkError(400, 'Enter a project name and description.');
@@ -128,7 +128,7 @@ async function ensureRole(call, project, key) {
 }
 
 export async function manageTeam(call, user, projectId, method, memberId, body) {
-  if (!user.teamLead) throw new WorkError(403, 'Only team leads can assign the project team.');
+  if (!user.can('projects.manageTeam')) throw new WorkError(403, 'Only Team Leads and Admins can assign the project team.');
   const project = await assignedProject(call, projectId);
   if (!project.i_am_admin) throw new WorkError(403, 'Taiga project admin access is required to assign the team.');
   const members = await listTaiga(call, 'memberships', { project: projectId });

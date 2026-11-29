@@ -26,9 +26,10 @@ export function analyticsExporter(extension) {
           XLSX.utils.book_append_sheet(book, sheet, offset ? `${name} ${1 + offset / limit}` : name);
         }
       }
-      const { asOf, selected, summary, progress, statuses, teams, missions } = report;
+      const { asOf, selected, summary, progress, statuses, teams, missions, team } = report;
       add('Summary', ['Metric', 'Value'], [
-        ['Report date', excelDate(asOf)], ['Project filter', selected?.name ?? 'All accessible projects'],
+        ['Report date', excelDate(asOf)], ['Team scope', team ?? 'All teams'],
+        ['Project filter', selected?.name ?? 'All accessible projects'],
         ['Projects', progress.length], ['Total missions', summary.total], ['Open missions', summary.open],
         ['Completed missions', summary.completed], ['Overdue missions', summary.overdue],
       ], [26, 40]);

@@ -4,16 +4,17 @@ TaigAYA is a proposed internal frontend for Taiga. The first release should make
 
 ## Features
 
-- **Sign-in with Taiga accounts.** Sessions stay on the local dashboard server. Taiga tokens never reach the browser.
+- **Sign-in with Taiga or LDAP accounts.** LDAP is optional, and local accounts still work when LDAP is down. Sessions stay on the local dashboard server. Taiga tokens never reach the browser.
 - **My projects.** Lists projects you are a member of. Team Leads and Admins can create private projects.
 - **Project dashboard.** Work-item counts, progress, filters (open, mine, needs attention, done, blocked, overdue), and status updates.
 - **Missions.** Add a mission (Taiga user story) with a title and due date. Project Leads and Team Leads can reassign missions.
 - **Team activity.** Mission status changes per project, filterable by teammate.
 - **Project members.** View the roster with each member's team. Team Leads assign Developer or Project Lead roles and add members by email.
-- **My team / People.** Your team's roster. Admins see the full directory.
-- **User roles.** Admins assign the TaigAYA role (Developer, Team Lead, Admin) and team (Software, Avionics, Takshaon).
-- **My profile.** Activity by project, plus a saved theme and preset avatar.
-- **Analytics.** Admin-only summaries by team and project, with `.xlsx` and `.xls` export.
+- **My team / People.** Your team's roster with role tags. Admins see the full directory.
+- **Add user.** Admins create accounts in any team with any role. Team Leads create Developers, who join the lead's team automatically.
+- **Users & teams.** Admins create and rename teams and set each account's TaigAYA role (Developer, Team Lead, Admin) and team.
+- **My profile.** Activity by project, plus a saved theme (light, dark, or system) and preset avatar.
+- **Analytics.** Team Leads see their own team. Admins see all teams. Both can export `.xlsx` and `.xls`.
 - **Portable build.** A Windows ZIP with its own Node.js runtime, with an optional bundled local Taiga Docker stack.
 
 ## Repository
@@ -25,6 +26,20 @@ If Git reports *dubious ownership* because `G:` does not record file owners, tru
 ```powershell
 git config --global --add safe.directory G:/TaigAYA
 ```
+
+## Roles and permissions
+
+[access.js](access.js) holds the role catalog. Each role lists capabilities, and each capability has a scope: `all` (every team) or `team` (the actor's own team). Routes and the UI check capabilities, never role names. To add a role or change what one can do, edit that file only.
+
+| Capability | Developer | Team Lead | Admin |
+| --- | --- | --- | --- |
+| `projects.create`, `projects.manageTeam` | | all | all |
+| `users.create` | | team (new users join as Developers) | all |
+| `analytics.view` | | team | all |
+| `people.view` | own team | team | all |
+| `users.assignRole`, `users.assignTeam`, `teams.manage` | | | all |
+
+Teams live in `data/<instance>/teams.json`. Software, Avionics, and Takshaon are the defaults until an Admin adds or renames one.
 
 ## Architecture
 
@@ -56,22 +71,22 @@ Open <http://localhost:9100/> and use your Taiga login. Use `-Port 9200` if you 
 
 **My projects** lists your assigned projects. Open one to reach the dashboard and **Team activity**, where you can filter real mission status changes by teammate. **My profile** shows your activity by project and lets you save a theme and preset avatar to your Taiga account.
 
-**My team** lists people who share your team identifier. Every project member can open **Project members** to see the project's roster and the teams represented there. Admins use **People** to view the full TaigAYA directory and **User roles** to assign Software, Avionics, or Takshaon. The directory includes people who have signed in, accounts an Admin has looked up, and users visible to the Admin through Taiga. Project membership is independent of team assignment. An Admin with Taiga project admin access can add members from any team by their Taiga account email.
+**My team** lists people who share your team identifier. Every project member can open **Project members** to see the project's roster and the teams represented there. Admins use **People** to view the full TaigAYA directory and **Users & teams** to create teams and assign each account's team and role. The directory includes people who have signed in, accounts an Admin has looked up, and users visible to the Admin through Taiga. Project membership is independent of team assignment. An Admin with Taiga project admin access can add members from any team by their Taiga account email.
 
 | Role | Workflow |
 | --- | --- |
 | Developer | Open assigned projects and add a mission with a title and due date. New missions are assigned to their creator and stored as Taiga user stories. |
 | Project Lead | Work in assigned projects and reassign missions to active project members. |
-| Team Lead | Create private projects, then use **Project members** to assign Developer and Project Lead roles on projects they administer in Taiga. Enter a registered user's Taiga email to add them directly. Taiga creates a pending invitation for an unregistered email. |
-| Admin | Use **User roles** to find an active Taiga account by username and assign its TaigAYA role. Admins also have the Team Lead workflow. |
+| Team Lead | Create private projects, then use **Project members** to assign Developer and Project Lead roles on projects they administer in Taiga. Enter a registered user's Taiga email to add them directly. Taiga creates a pending invitation for an unregistered email. Use **Add user** on **My team** to create Developers in your team, and **Analytics** for your team's missions. |
+| Admin | Use **Users & teams** to create teams, add users in any team and role, and change an account's role or team. **Analytics** covers all teams. Admins also have the Team Lead workflow. |
 
 **New project** shows only for the Team Lead and Admin TaigAYA roles. The per-project Project Lead role does not grant it. If an Admin changes your role while you are signed in, reload the page to pick up the change.
 
-**Analytics** is available to Admins. It summarizes mission status, project completion, and open and overdue work by the primary assignee's team. The project filter includes assigned projects where Taiga lets the Admin view missions. **Export .xlsx** and **Export .xls** download the same scope with summary tables and individual missions. Both formats are generated locally using the bundled [SheetJS Community Edition](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/).
+**Analytics** summarizes mission status, project completion, and open and overdue work by the primary assignee's team. A Team Lead's view counts only missions assigned to their team, in projects they belong to. An Admin's view covers every team and every project Taiga lets the Admin see. **Export .xlsx** and **Export .xls** download the same scope with summary tables and individual missions. Both formats are generated locally using the bundled [SheetJS Community Edition](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/).
 
 The local **Development Workflow** project is available for trying the workflows. Sign in as `taigaya-dev` for Admin. The **Project Lead** and **Developer** accounts are in `upstream/taigaya-workflow-logins.json`. For the local Taiga stack, the launcher reads `upstream/taigaya-admin-ids.txt` and `upstream/taigaya-team-lead-ids.txt` as defaults.
 
-Create user accounts in Taiga. Each account starts with the Developer role in TaigAYA and gains project access through Taiga project membership. A Team Lead can assign the Project Lead role for a specific project. Account role changes made in **User roles** persist under `data/` and are scoped to the configured API URL. Back up `data/` with the dashboard configuration. The Admin IDs set at launch are protected from changes in the UI.
+Create user accounts with **Add user**, through LDAP sign-in, or in Taiga. An account created elsewhere starts with the Developer role in TaigAYA and gains project access through Taiga project membership. A Team Lead can assign the Project Lead role for a specific project. Account role changes made in **User roles** persist under `data/` and are scoped to the configured API URL. Back up `data/` with the dashboard configuration. The Admin IDs set at launch are protected from changes in the UI.
 
 Point the launcher at the department API with its own Taiga user IDs:
 
@@ -79,7 +94,20 @@ Point the launcher at the department API with its own Taiga user IDs:
 ./run.ps1 -ApiUrl 'https://taiga.example.org/api/v1/' -AdminIds '12' -TeamLeadIds '34'
 ```
 
-The dashboard still listens on loopback when using a department API. The launcher also reads `TAIGA_API_URL`, `TAIGAYA_PORT`, `TAIGAYA_ADMIN_IDS`, and `TAIGAYA_TEAM_LEAD_IDS` from the environment. Use `npm start` to run the Node server directly with environment settings. Team Leads and Admins need Taiga permission to create projects. A verified Taiga account with project admin access can change that project's team. If users can reach Taiga directly, set project-creation limits there for Developers and Project Leads. Verify these permissions against the department instance before wider use.
+The dashboard still listens on loopback when using a department API. The launcher also reads `TAIGA_API_URL`, `TAIGAYA_PORT`, `TAIGAYA_ADMIN_IDS`, `TAIGAYA_TEAM_LEAD_IDS`, and `TAIGAYA_LOGIN_TYPE` (`normal` or `ldap`) from the environment. Use `npm start` to run the Node server directly with environment settings. Team Leads and Admins need Taiga permission to create projects. A verified Taiga account with project admin access can change that project's team. If users can reach Taiga directly, set project-creation limits there for Developers and Project Leads. Verify these permissions against the department instance before wider use.
+
+### Account creation and LDAP
+
+Taiga has no admin API for creating users, so **Add user** calls Taiga's register endpoint. That needs `PUBLIC_REGISTER_ENABLED=True` on Taiga, which [packaging/compose.taigaya.yml](packaging/compose.taigaya.yml) sets. Anyone who can reach Taiga directly could then register too. Keep Taiga reachable only through TaigAYA, or block `/api/v1/auth/register` at the gateway for everyone except the TaigAYA host.
+
+TaigAYA's Taiga backend image ([packaging/taiga-back](packaging/taiga-back)) adds:
+
+- **LDAP sign-in** with [taiga-contrib-ldap-auth-ext](https://pypi.org/project/taiga-contrib-ldap-auth-ext/) 0.5. The first LDAP sign-in creates the Taiga account.
+- **Fallback** to local Taiga accounts when LDAP rejects a login, cannot be reached, or does not answer within `LDAP_CONNECT_TIMEOUT` seconds. LDAP users keep their last LDAP password locally, so they can still sign in while LDAP is down.
+- **Verified email for accounts TaigAYA creates.** Without it, Taiga stops new Team Leads from adding project members on a network without mail.
+- **A fix for the plugin's username mapping**, which crashes on first sign-in in 0.5.
+
+To turn on LDAP, set `TAIGAYA_LOGIN_TYPE=ldap` in `taigaya.env`. Fill in `docker/taiga-ldap.env` (template: [packaging/taiga-ldap.env](packaging/taiga-ldap.env)), set `LDAP_ENABLED=True`, and restart with `Start-Taiga.cmd`. Against a department Taiga, build the image with `docker build --build-arg TAIGA_BACK_IMAGE=<their image> -t taigaya/taiga-back packaging/taiga-back` and pass the same `LDAP_*` variables to `taiga-back`. With `TAIGAYA_LOGIN_TYPE=ldap` and a stock Taiga image, sign-in reports that LDAP is not set up.
 
 ### Portable Windows build
 
@@ -87,7 +115,7 @@ Run `./build.ps1` to create `dist/TaigAYA-win-x64.zip`. The first build fetches 
 
 Extract the TaigAYA ZIP on the destination PC, edit `taigaya.env` with the Taiga API URL and admin user IDs, and double-click `Start-TaigAYA.cmd`. Open <http://localhost:9100/> or use the port set in `taigaya.env`. The ZIP includes the runtime and Excel export library. The destination PC needs access to its configured Taiga server. To move existing TaigAYA role and team settings for the same API URL, copy the existing `data/` folder and configuration separately.
 
-Run `./build.ps1 -IncludeDocker` with Docker running and the Taiga images cached to build `dist/TaigAYA-win-x64-with-docker.zip`. This package includes the Linux x64 images, Compose configuration, and a launcher for a local Taiga API. Use Docker Desktop in Linux container mode, run `Start-Taiga.cmd`, then run `Start-Taiga.cmd admin` to create the first account. Set the displayed numeric ID in `taigaya.env` and launch TaigAYA. The local Taiga stack starts with a fresh database. Migrate Docker volumes and the generated `docker/taiga.local.env` separately to carry over an existing local Taiga database and attachments. [Docker volume transfer documentation](https://docs.docker.com/desktop/settings-and-maintenance/backup-and-restore/)
+Run `./build.ps1 -IncludeDocker` with Docker running and the Taiga images cached to build `dist/TaigAYA-win-x64-with-docker.zip`. This package includes the Linux x64 images (with TaigAYA's taiga-back image, which needs network access for `pip` at build time), Compose configuration, the LDAP template, and a launcher for a local Taiga API. Use Docker Desktop in Linux container mode, run `Start-Taiga.cmd`, then run `Start-Taiga.cmd admin` to create the first account. Set the displayed numeric ID in `taigaya.env` and launch TaigAYA. The local Taiga stack starts with a fresh database. Migrate Docker volumes and the generated `docker/taiga.local.env` separately to carry over an existing local Taiga database and attachments. [Docker volume transfer documentation](https://docs.docker.com/desktop/settings-and-maintenance/backup-and-restore/)
 
 ### Isolated demo database
 

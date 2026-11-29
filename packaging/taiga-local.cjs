@@ -6,6 +6,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { parseEnv } = require('node:util');
 
 const envFile = join(__dirname, 'taiga.local.env');
+const ldapEnvFile = join(__dirname, 'taiga-ldap.env');
 const secret = () => randomBytes(32).toString('hex');
 
 function settings(action, port) {
@@ -56,9 +57,11 @@ async function run() {
     if (result.status !== 0) throw new Error(`Docker ${args[0]} failed. Check the output above.`);
   }
   const project = process.env.TAIGAYA_DOCKER_PROJECT || 'taigaya-offline';
+  const envFiles = ['--env-file', envFile, ...(existsSync(ldapEnvFile) ? ['--env-file', ldapEnvFile] : [])];
+  const overrides = existsSync(join(__dirname, 'compose.taigaya.yml')) ? ['-f', 'compose.taigaya.yml'] : [];
   const compose = (...args) => docker(
-    'compose', '--project-name', project, '--env-file', envFile,
-    '-f', 'docker-compose.yml', '-f', 'compose.offline.yml', ...args,
+    'compose', '--project-name', project, ...envFiles,
+    '-f', 'docker-compose.yml', '-f', 'compose.offline.yml', ...overrides, ...args,
   );
   if (action === 'stop') {
     compose('stop');

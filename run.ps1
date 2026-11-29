@@ -67,8 +67,9 @@ if ($StartTaiga) {
             throw "Missing local Taiga configuration: $file"
         }
     }
+    $taigayaOverride = Join-Path $PSScriptRoot 'packaging/compose.taigaya.yml'
     $composeArgs = @('compose', '--project-name', 'taigaya-dev', '--env-file', $envFile,
-        '-f', $compose, '-f', $override, 'up', '-d', '--pull', 'never', '--wait', '--wait-timeout', '120')
+        '-f', $compose, '-f', $override, '-f', $taigayaOverride, 'up', '-d', '--pull', 'never', '--wait', '--wait-timeout', '120')
     & $docker.Source @composeArgs
     if ($LASTEXITCODE -ne 0) { throw 'Could not start the local Taiga stack. Check Docker Desktop and the local images.' }
 

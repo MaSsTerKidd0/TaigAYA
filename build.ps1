@@ -79,6 +79,8 @@ try {
                     'Start-Taiga.cmd' = Join-Path $PSScriptRoot 'packaging/Start-Taiga.cmd'
                     'docker/taiga-local.cjs' = Join-Path $PSScriptRoot 'packaging/taiga-local.cjs'
                     'docker/docker-compose.yml' = Join-Path $dockerRoot 'docker-compose.yml'
+                    'docker/compose.taigaya.yml' = Join-Path $PSScriptRoot 'packaging/compose.taigaya.yml'
+                    'docker/taiga-ldap.env' = Join-Path $PSScriptRoot 'packaging/taiga-ldap.env'
                     'docker/taiga-gateway/taiga.conf' = Join-Path $dockerRoot 'taiga-gateway/taiga.conf'
                     'docker/TAIGA-DOCKER-LICENSE.txt' = Join-Path $dockerRoot 'LICENSE'
                 }

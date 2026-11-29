@@ -6,6 +6,7 @@ import { projectActivity, readPreferences, savePreferences } from './profile-dat
 import { createRoleStore } from './user-roles.js';
 import { missionAnalytics } from './analytics.js';
 import { analyticsExporter } from './analytics-export.js';
+import { can, capabilitiesFor, roleCatalog } from './access.js';
 
 const port = Number(process.env.TAIGAYA_PORT || 9100);
 const upstream = new URL(process.env.TAIGA_API_URL || 'http://localhost:9000/api/v1/');
@@ -14,6 +15,8 @@ if (!['http:', 'https:'].includes(upstream.protocol) || upstream.username || ups
 }
 upstream.pathname = `${upstream.pathname.replace(/\/+$/, '')}/`;
 const roleStore = createRoleStore(upstream);
+const loginType = (process.env.TAIGAYA_LOGIN_TYPE || 'normal').trim().toLowerCase();
+if (!['normal', 'ldap'].includes(loginType)) throw new Error('TAIGAYA_LOGIN_TYPE must be normal or ldap.');
 
 const files = new Map([
   ['/', ['index.html', 'text/html']],
@@ -31,6 +34,9 @@ const sessions = new Map();
 const sessionAge = 8 * 60 * 60;
 const sessionCookie = 'taigaya_session';
 const localHosts = new Set([`localhost:${port}`, `127.0.0.1:${port}`]);
+// Browsers always resolve *.localhost to loopback. Each subdomain keeps its own
+// session cookie, so e.g. dev1.localhost and dev2.localhost can be signed in side by side.
+const subdomainHost = new RegExp(`^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.localhost:${port}$`);
 const allowedReads = /^(users\/me|projects(?:\/\d+)?|(?:userstories|tasks|issues)(?:\/\d+)?)$/;
 const allowedWrites = /^(userstories|tasks|issues)\/\d+$/;
 const teamRoute = /^projects\/(\d+)\/team(?:\/(\d+))?$/;
@@ -39,6 +45,7 @@ const missionRoute = /^projects\/(\d+)\/missions$/;
 const activityRoute = /^projects\/([1-9]\d*)\/activity$/;
 const accountRoleRoute = /^admin\/users\/([1-9]\d*)\/role$/;
 const accountTeamRoute = /^admin\/users\/([1-9]\d*)\/team$/;
+const teamEditRoute = /^teams\/([a-z0-9-]{1,60})$/;
 
 function json(response, status, value) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -76,8 +83,15 @@ async function signIn(request, response, currentId) {
   }
   const result = await taiga('auth', {
     method: 'POST',
-    body: { type: 'normal', username: credentials.username.trim(), password: credentials.password },
+    body: { type: loginType, username: credentials.username.trim(), password: credentials.password },
   });
+  if (result.status === 400 && loginType !== 'normal') {
+    const reason = await result.clone().json().then((body) => body?._error_message || '', () => '');
+    if (/invalid login type/i.test(reason)) {
+      console.error('Taiga does not support TAIGAYA_LOGIN_TYPE=' + loginType + '. Use the LDAP taiga-back image.');
+      return json(response, 502, { message: 'LDAP sign-in is not set up on the Taiga server. Ask an Admin.' });
+    }
+  }
   if ([400, 401, 403].includes(result.status)) {
     return json(response, 401, { message: 'Taiga rejected this username or password.' });
   }
@@ -105,7 +119,7 @@ const server = createServer(async (request, response) => {
 
   try {
     const { host, origin } = request.headers;
-    if (!localHosts.has(host)) return json(response, 400, { message: 'Use the dashboard’s localhost address.' });
+    if (!localHosts.has(host) && !subdomainHost.test(host || '')) return json(response, 400, { message: 'Use the dashboard’s localhost address.' });
     if (request.method !== 'GET' && origin !== `http://${host}`) {
       return json(response, 403, { message: 'This action must come from the dashboard.' });
     }
@@ -123,7 +137,7 @@ const server = createServer(async (request, response) => {
     const session = sessions.get(id);
     const signedIn = Boolean(session && session.expires > Date.now());
     if (pathname === '/session') {
-      if (request.method === 'GET') return json(response, 200, { signedIn });
+      if (request.method === 'GET') return json(response, 200, { signedIn, loginType });
       if (request.method === 'POST') return await signIn(request, response, id);
       if (request.method === 'DELETE') {
         sessions.delete(id);
@@ -145,11 +159,16 @@ const server = createServer(async (request, response) => {
     const accountLookup = method === 'GET' && path === 'admin/users';
     const accountRole = method === 'PUT' && path.match(accountRoleRoute);
     const accountTeam = method === 'PUT' && path.match(accountTeamRoute);
-    const analytics = method === 'GET' && path === 'admin/analytics';
-    const analyticsExport = method === 'GET' && path === 'admin/analytics/export';
+    const analytics = method === 'GET' && path === 'analytics';
+    const analyticsExport = method === 'GET' && path === 'analytics/export';
+    const teamList = method === 'GET' && path === 'teams';
+    const teamCreate = method === 'POST' && path === 'teams';
+    const teamEdit = method === 'PATCH' && path.match(teamEditRoute);
+    const userCreate = method === 'POST' && path === 'users';
     if (!(method === 'GET' && allowedReads.test(path)) && !(method === 'PATCH' && allowedWrites.test(path)) &&
         !teamAction && !projectMembers && !people && !create && !activity && !preferences &&
-        !accountLookup && !accountRole && !accountTeam && !analytics && !analyticsExport) {
+        !accountLookup && !accountRole && !accountTeam && !analytics && !analyticsExport &&
+        !teamList && !teamCreate && !teamEdit && !userCreate) {
       return json(response, 404, { message: 'Page not found.' });
     }
     if (!signedIn) return json(response, 401, { message: 'Sign in again to continue.' });
@@ -157,12 +176,13 @@ const server = createServer(async (request, response) => {
 
     try {
       if (analytics || analyticsExport) {
-        await roleStore.requireAdmin(call, session.id, 'Only an Admin can view or export analytics.');
+        const reach = await roleStore.requireCapability(call, session.id, 'analytics.view',
+          'Only Team Leads and Admins can view or export analytics.');
         const params = new URLSearchParams(search);
         const format = params.get('format');
         const exporter = analyticsExport && analyticsExporter(format);
         if (analyticsExport && !exporter) throw new WorkError(400, 'Choose Excel (.xlsx) or Excel 97–2003 (.xls).');
-        const { missions, ...report } = await missionAnalytics(call, roleStore, session.id, params.get('project'));
+        const { missions, ...report } = await missionAnalytics(call, roleStore, session.id, params.get('project'), reach);
         if (analytics) return json(response, 200, report);
         const contents = exporter.write({ ...report, missions });
         response.writeHead(200, {
@@ -171,6 +191,19 @@ const server = createServer(async (request, response) => {
           'Content-Length': contents.length,
         });
         return response.end(contents);
+      }
+      if (teamList) return json(response, 200, await roleStore.listTeams());
+      if (teamCreate) {
+        const body = await readJson(request).catch(() => null);
+        return json(response, 201, await roleStore.createTeam(call, session.id, body));
+      }
+      if (teamEdit) {
+        const body = await readJson(request).catch(() => null);
+        return json(response, 200, await roleStore.renameTeam(call, session.id, teamEdit[1], body));
+      }
+      if (userCreate) {
+        const body = await readJson(request).catch(() => null);
+        return json(response, 201, await roleStore.createUser(call, taiga, session.id, body));
       }
       if (accountLookup) {
         const username = new URLSearchParams(search).get('username');
@@ -200,7 +233,7 @@ const server = createServer(async (request, response) => {
         return json(response, 200, result);
       }
       const appRole = await roleStore.roleFor(session.id);
-      const user = { id: session.id, teamLead: appRole === 'team-lead' || appRole === 'admin' };
+      const user = { id: session.id, role: appRole, can: (capability) => can(appRole, capability) };
       if (teamAction) {
         const body = method === 'GET' ? undefined : await readJson(request).catch(() => null);
         const result = await manageTeam(call, user, Number(team[1]), method, Number(team[2]), body);
@@ -218,7 +251,7 @@ const server = createServer(async (request, response) => {
 
       if (/^projects\/\d+$/.test(path)) {
         const project = await assignedProject(call, Number(path.split('/')[1]));
-        project.can_manage_team = user.teamLead && project.i_am_admin;
+        project.can_manage_team = user.can('projects.manageTeam') && project.i_am_admin;
         project.can_assign_missions = managesAssignments(project, user);
         return json(response, 200, project);
       }
@@ -273,7 +306,9 @@ const server = createServer(async (request, response) => {
       if (path === 'users/me' && result.ok) {
         await roleStore.remember(payload);
         payload.app_role = appRole;
-        payload.can_create_projects = user.teamLead;
+        payload.role_label = roleCatalog[appRole].label;
+        payload.capabilities = capabilitiesFor(appRole);
+        payload.can_create_projects = user.can('projects.create');
         payload.team = await roleStore.teamFor(session.id);
       }
       return json(response, result.status, payload);

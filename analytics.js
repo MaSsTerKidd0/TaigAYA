@@ -1,9 +1,5 @@
 import { listTaiga, WorkError } from './project-work.js';
 
-const teamNames = new Map([
-  ['software', 'Software'], ['avionics', 'Avionics'], ['takshaon', 'Takshaon'],
-]);
-
 function counts() {
   return { total: 0, open: 0, completed: 0, overdue: 0 };
 }
@@ -21,12 +17,17 @@ function reportDate() {
     .map((part) => String(part).padStart(2, '0')).join('-');
 }
 
-export async function missionAnalytics(call, roles, userId, selected) {
+// reach 'all': every team, every project the actor can see in Taiga.
+// reach 'team': the actor's member projects, counting only missions assigned to the actor's team.
+export async function missionAnalytics(call, roles, userId, selected, reach = 'all') {
   if (selected !== null && (!/^[1-9]\d*$/.test(selected) || !Number.isSafeInteger(Number(selected)))) {
     throw new WorkError(400, 'Choose a valid project.');
   }
-  const projects = (await listTaiga(call, 'projects', { member: userId }))
-    .filter((project) => (project.i_am_member || project.i_am_owner) &&
+  const ownTeam = reach === 'team' ? await roles.teamFor(userId) : null;
+  if (reach === 'team' && !ownTeam) throw new WorkError(400, 'Ask an Admin to assign you to a team to see team analytics.');
+  const knownTeams = await roles.listTeams();
+  const projects = (await listTaiga(call, 'projects', reach === 'all' ? {} : { member: userId }))
+    .filter((project) => (reach === 'all' || project.i_am_member || project.i_am_owner) &&
       project.my_permissions?.includes('view_us'))
     .map(({ id, name }) => ({ id, name }))
     .sort((a, b) => a.name.localeCompare(b.name) || a.id - b.id);
@@ -37,7 +38,8 @@ export async function missionAnalytics(call, roles, userId, selected) {
   const summary = counts();
   const progress = [];
   const statuses = new Map();
-  const teams = new Map([...teamNames].map(([id, name]) => [id, { name, ...counts() }]));
+  const teams = new Map(knownTeams.filter((team) => !ownTeam || team.id === ownTeam)
+    .map(({ id, name }) => [id, { id, name, ...counts() }]));
   const missions = [];
   const assigneeTeams = new Map();
 
@@ -49,6 +51,7 @@ export async function missionAnalytics(call, roles, userId, selected) {
       const assignee = story.assigned_to;
       if (assignee && !assigneeTeams.has(assignee)) assigneeTeams.set(assignee, await roles.teamFor(assignee));
       const team = assignee ? assigneeTeams.get(assignee) || 'no-team' : 'unassigned';
+      if (ownTeam && team !== ownTeam) continue;
       if (!teams.has(team)) teams.set(team, { name: team === 'no-team' ? 'No team' : 'Unassigned', ...counts() });
       const person = story.assigned_to_extra_info;
       const status = story.status_extra_info?.name || 'Unknown';
@@ -70,7 +73,7 @@ export async function missionAnalytics(call, roles, userId, selected) {
   }
 
   return {
-    asOf, projects, selected: scope.length === 1 && selected !== null ? scope[0] : null,
+    asOf, projects, reach, team: ownTeam && teams.get(ownTeam)?.name, selected: scope.length === 1 && selected !== null ? scope[0] : null,
     summary, progress, teams: [...teams.values()], missions,
     statuses: [...statuses].map(([name, total]) => ({ name, total }))
       .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)),

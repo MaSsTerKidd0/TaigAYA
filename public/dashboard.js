@@ -15,12 +15,35 @@ const filterTitles = {
 const dateFormatter = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 const pageSize = 8;
 const roleLabels = { developer: 'Developer', 'team-lead': 'Team Lead', admin: 'Admin' };
-const teamLabels = { software: 'Software', avionics: 'Avionics', takshaon: 'Takshaon' };
 const state = {
   user: null, projects: [], project: null, items: [], filter: 'all', page: 1,
   load: null, detailLoad: null, selected: null, saving: false, view: 'projects',
-  roleTarget: null, people: null,
+  roleTarget: null, people: null, teams: [],
 };
+
+const teamLabel = (id) => state.teams.find((team) => team.id === id)?.name;
+// Capability scope from the server ('all', 'team') or undefined. See access.js.
+const scope = (capability) => state.user?.capabilities?.[capability];
+
+function fillTeamOptions(select, leading) {
+  const value = select.value;
+  select.replaceChildren(...leading.map(([id, label]) => new Option(label, id)),
+    ...state.teams.map((team) => new Option(team.name, team.id)));
+  if ([...select.options].some((option) => option.value === value)) select.value = value;
+}
+
+function renderTeamOptions() {
+  fillTeamOptions($('people-filter'), [['all', 'All teams']]);
+  $('people-filter').add(new Option('No team', 'unassigned'));
+  fillTeamOptions($('account-team-choice'), [['', 'No team']]);
+  fillTeamOptions($('new-user-team'), [['', 'No team']]);
+}
+
+async function loadTeams(signal) {
+  const { data } = await request('/api/teams', { signal });
+  state.teams = data;
+  renderTeamOptions();
+}
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -212,7 +235,7 @@ function sortItems(items) {
 
 function renderProject() {
   $('project-title').textContent = state.project.name;
-  $('account-role').textContent = state.user.can_create_projects ? roleLabels[state.user.app_role]
+  $('account-role').textContent = state.user.can_create_projects ? state.user.role_label
     : state.project.members?.find((member) => member.id === state.user.id)?.role_name || 'Project member';
   $('team-activity').hidden = !state.project.my_permissions?.includes('view_us');
   $('new-mission').hidden = !enabledTypes(state.project).includes('userstories') ||
@@ -302,7 +325,7 @@ function showPage(view) {
     if (view === 'project' && state.filter === button.dataset.filter) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
-  if (!inProject) $('account-role').textContent = roleLabels[state.user?.app_role] || '';
+  if (!inProject) $('account-role').textContent = state.user?.role_label || '';
 }
 
 function renderProjects() {
@@ -349,23 +372,26 @@ function openTeamActivity() {
 }
 
 function teamTag(team) {
-  return node('span', 'team-tag', teamLabels[team] || 'No team');
+  return node('span', 'team-tag' + (team ? '' : ' no-team'), teamLabel(team) || 'No team');
 }
 
 function renderPeople() {
   const { admin, team, members } = state.people;
+  const creation = scope('users.create');
+  $('new-user').hidden = !creation || (creation === 'team' && !team);
   const filter = admin ? $('people-filter').value : 'all';
   const visible = filter === 'all' ? members : members.filter((person) => (person.team || 'unassigned') === filter);
   $('people-title').textContent = admin ? 'People' : 'My team';
   $('people-filter-label').hidden = !admin;
-  $('people-summary').textContent = teamLabels[team] || (admin ? '' : 'No team assigned');
+  $('people-summary').textContent = admin ? members.length + ' people' : teamLabel(team) || 'No team assigned';
   $('people-list').replaceChildren(...visible.map((person) => {
     const row = node('li', 'team-member');
     const identity = node('div');
     identity.append(node('strong', '', person.name), node('span', 'muted', '@' + person.username));
     const tags = node('span', 'team-tags');
+    if (person.role && person.role !== 'developer') tags.append(node('span', 'role-tag', roleLabels[person.role] || person.role));
     tags.append(teamTag(person.team));
-    if (admin) {
+    if (scope('users.assignRole')) {
       const edit = node('button', 'secondary', 'Manage');
       edit.type = 'button';
       edit.setAttribute('aria-label', 'Manage ' + person.username);
@@ -402,7 +428,7 @@ async function openPeople() {
 }
 
 function openUserRoles(username) {
-  if (state.user?.app_role !== 'admin') return;
+  if (!scope('users.assignRole')) return;
   state.load?.abort();
   showPage('roles');
   state.roleTarget = null;
@@ -411,6 +437,7 @@ function openUserRoles(username) {
   $('account-team-edit').hidden = true;
   message($('role-result'), '');
   message($('role-feedback'), '');
+  renderTeams();
   $('role-username').focus();
   if (username) {
     $('role-username').value = username;
@@ -419,7 +446,7 @@ function openUserRoles(username) {
 }
 
 function openAnalytics({ reset = false } = {}) {
-  if (state.user?.app_role !== 'admin') return;
+  if (!scope('analytics.view')) return;
   state.load?.abort();
   const load = new AbortController();
   state.load = load;
@@ -435,7 +462,7 @@ function renderRoleTarget(target) {
   $('account-team-choice').value = target.team || '';
   $('account-team-edit').hidden = false;
   message($('role-result'), target.name + ' (@' + target.username + ') · ' + roleLabels[target.role] + ' · ' +
-    (teamLabels[target.team] || 'No team') +
+    (teamLabel(target.team) || 'No team') +
     (target.editable ? '' : ' · Protected role'));
 }
 
@@ -508,16 +535,16 @@ async function openWorkspace(preferredId) {
   const signal = load.signal;
   try {
     const { data: user } = await request('/api/users/me', { signal });
-    const projects = await list('projects', { member: user.id }, signal);
+    const [projects] = await Promise.all([list('projects', { member: user.id }, signal), loadTeams(signal)]);
     if (signal.aborted) return;
     state.user = user;
     state.projects = projects;
     profile.setUser(user);
     $('new-project').hidden = !user.can_create_projects;
-    $('account-role').textContent = roleLabels[user.app_role] || '';
-    $('user-roles').hidden = user.app_role !== 'admin';
-    $('analytics-nav').hidden = user.app_role !== 'admin';
-    $('people-nav-label').textContent = user.app_role === 'admin' ? 'People' : 'My team';
+    $('account-role').textContent = user.role_label || '';
+    $('user-roles').hidden = !user.capabilities?.['users.assignRole'];
+    $('analytics-nav').hidden = !user.capabilities?.['analytics.view'];
+    $('people-nav-label').textContent = user.capabilities?.['people.view'] === 'all' ? 'People' : 'My team';
     $('people-nav').hidden = false;
     const name = user.full_name || user.full_name_display || user.username;
     $('account-name').textContent = name;
@@ -666,7 +693,7 @@ async function submitForm(form, errorId, work) {
   }
 }
 
-for (const id of ['mission-dialog', 'project-dialog', 'team-dialog']) {
+for (const id of ['mission-dialog', 'project-dialog', 'team-dialog', 'user-dialog']) {
   $(id).addEventListener('cancel', (event) => { if ($(id).dataset.busy) event.preventDefault(); });
 }
 for (const button of document.querySelectorAll('[data-close]')) {
@@ -843,11 +870,120 @@ $('reset-filters').addEventListener('click', resetFilters);
 $('previous').addEventListener('click', () => { state.page -= 1; renderWork(); });
 $('next').addEventListener('click', () => { state.page += 1; renderWork(); });
 
+// Teams (Admin) -------------------------------------------------------------
+
+function renderTeams() {
+  const manage = scope('teams.manage');
+  $('team-create').hidden = !manage;
+  $('teams-summary').textContent = state.teams.length + (state.teams.length === 1 ? ' team' : ' teams');
+  $('teams-list').replaceChildren(...state.teams.map((team) => {
+    const row = node('li', 'team-member');
+    if (!manage) {
+      row.append(node('strong', '', team.name));
+      return row;
+    }
+    const form = node('form', 'member-role team-rename');
+    const name = node('input');
+    name.name = 'name';
+    name.value = team.name;
+    name.maxLength = 60;
+    name.required = true;
+    name.setAttribute('aria-label', 'Name for team ' + team.name);
+    const save = node('button', 'secondary', 'Rename');
+    save.type = 'submit';
+    save.disabled = true;
+    name.addEventListener('input', () => { save.disabled = !name.value.trim() || name.value.trim() === team.name; });
+    form.append(name, save);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      save.disabled = true;
+      message($('teams-feedback'), '');
+      try {
+        await request('/api/teams/' + encodeURIComponent(team.id), { method: 'PATCH', body: { name: name.value } });
+        await loadTeams();
+        renderTeams();
+        message($('teams-feedback'), 'Team renamed to ' + teamLabel(team.id) + '.');
+      } catch (error) {
+        handleFailure(error, 'teams-feedback');
+        save.disabled = false;
+      }
+    });
+    row.append(form);
+    return row;
+  }));
+}
+
+$('team-create').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = form.querySelector('button');
+  submit.disabled = true;
+  message($('teams-feedback'), '');
+  try {
+    const { data } = await request('/api/teams', { method: 'POST', body: { name: $('team-create-name').value } });
+    form.reset();
+    await loadTeams();
+    renderTeams();
+    message($('teams-feedback'), 'Created team ' + data.name + '.');
+  } catch (error) {
+    handleFailure(error, 'teams-feedback');
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+// Add user. Admin: any team and role. Team Lead: own team, Developer only.
+
+function openUserForm() {
+  const creation = scope('users.create');
+  if (!creation) return;
+  openForm('user-dialog', 'user-form', 'user-error');
+  const fixedTeam = creation === 'team';
+  $('user-placement').hidden = fixedTeam;
+  $('new-user-team').disabled = fixedTeam;
+  $('new-user-role').disabled = fixedTeam;
+  $('user-context').textContent = fixedTeam
+    ? 'The new user joins your team, ' + (teamLabel(state.user.team) || 'your team') + ', as a Developer.'
+    : 'Choose the team and TaigAYA role. The user signs in with this username and starting password.';
+  const filter = $('people-filter').value;
+  if (!fixedTeam && state.view === 'people' && filter !== 'all' && filter !== 'unassigned') {
+    $('new-user-team').value = filter;
+  }
+}
+
+$('new-user').addEventListener('click', openUserForm);
+$('roles-new-user').addEventListener('click', openUserForm);
+$('user-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  submitForm(event.currentTarget, 'user-error', async (values) => {
+    const body = { ...values };
+    if (scope('users.create') === 'team') {
+      delete body.team;
+      delete body.role;
+    } else {
+      body.team = values.team || null;
+    }
+    const { data } = await request('/api/users', { method: 'POST', body });
+    $('user-dialog').close();
+    const note = 'Created @' + data.username + ' · ' + roleLabels[data.role] + ' · ' + (teamLabel(data.team) || 'No team') + '.';
+    if (state.view === 'people') {
+      await openPeople();
+      message($('people-status'), note);
+    } else if (state.view === 'roles') {
+      message($('role-feedback'), note);
+    }
+  });
+});
+
 const profile = createProfile({ node, request, message, handleFailure });
 const analytics = createAnalytics({ node, request, message, handleFailure });
 
 try {
   const { data } = await request('/session');
+  if (data.loginType === 'ldap') {
+    $('login-hint').textContent = 'Use your network (LDAP) account or a local TaigAYA account.';
+    $('username').labels[0].textContent = 'Network username or email';
+  }
   if (data.signedIn) await openWorkspace();
   else showLogin();
 } catch {

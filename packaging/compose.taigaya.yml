@@ -1,0 +1,25 @@
+# TaigAYA settings for the Taiga backend. Use with taiga-docker's docker-compose.yml:
+#   docker compose -f docker-compose.yml -f compose.taigaya.yml ...
+# TAIGAYA_* and LDAP_* values only take effect with TaigAYA's taiga-back image (packaging/taiga-back).
+services:
+  taiga-back:
+    environment:
+      # TaigAYA creates accounts through Taiga's register endpoint.
+      # Keep Taiga reachable only through TaigAYA, or block /api/v1/auth/register at the gateway.
+      PUBLIC_REGISTER_ENABLED: "${PUBLIC_REGISTER_ENABLED:-True}"
+      # Accounts made by TaigAYA skip email verification so they can manage project members.
+      TAIGAYA_TRUST_REGISTERED_EMAILS: "${TAIGAYA_TRUST_REGISTERED_EMAILS:-True}"
+      LDAP_ENABLED: "${LDAP_ENABLED:-False}"
+      LDAP_SERVER: "${LDAP_SERVER:-}"
+      LDAP_PORT: "${LDAP_PORT:-389}"
+      LDAP_START_TLS: "${LDAP_START_TLS:-False}"
+      LDAP_BIND_DN: "${LDAP_BIND_DN:-}"
+      LDAP_BIND_PASSWORD: "${LDAP_BIND_PASSWORD:-}"
+      LDAP_SEARCH_BASE: "${LDAP_SEARCH_BASE:-}"
+      LDAP_SEARCH_FILTER_ADDITIONAL: "${LDAP_SEARCH_FILTER_ADDITIONAL:-}"
+      LDAP_USERNAME_ATTRIBUTE: "${LDAP_USERNAME_ATTRIBUTE:-uid}"
+      LDAP_EMAIL_ATTRIBUTE: "${LDAP_EMAIL_ATTRIBUTE:-mail}"
+      LDAP_FULL_NAME_ATTRIBUTE: "${LDAP_FULL_NAME_ATTRIBUTE:-displayName}"
+      LDAP_FALLBACK: "${LDAP_FALLBACK:-normal}"
+      LDAP_SAVE_LOGIN_PASSWORD: "${LDAP_SAVE_LOGIN_PASSWORD:-True}"
+      LDAP_CONNECT_TIMEOUT: "${LDAP_CONNECT_TIMEOUT:-5}"

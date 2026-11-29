@@ -60,11 +60,14 @@ export function createAnalytics({ node, request, message, handleFailure }) {
     message($('analytics-error'), '');
     message($('analytics-status'), 'Loading analytics…');
     try {
-      const { data } = await request('/api/admin/analytics?' + query(), { signal });
+      const { data } = await request('/api/analytics?' + query(), { signal });
       if (signal.aborted) return;
       selector.replaceChildren(new Option('All accessible projects', ''), ...data.projects.map(({ name, id }) => new Option(name, id)));
       selector.value = data.selected?.id ?? '';
       render(data);
+      $('analytics-scope').textContent = data.team
+        ? `${data.team} team · missions assigned to your team` : 'All teams · mission status, progress, and team workload';
+      $('analytics-team-title').textContent = data.team ? 'Open missions on your team' : 'Open missions by team';
       ready = Boolean(data.projects.length);
       content.hidden = !ready;
       message($('analytics-status'), ready ? '' : 'You have no assigned projects with mission access.');
@@ -100,7 +103,7 @@ export function createAnalytics({ node, request, message, handleFailure }) {
     try {
       const params = query();
       params.set('format', format);
-      const response = await fetch('/api/admin/analytics/export?' + params, { signal });
+      const response = await fetch('/api/analytics/export?' + params, { signal });
       if (!response.ok) {
         const errorBody = await response.json();
         throw Object.assign(new Error(errorBody.message || 'Could not export analytics.'), { status: response.status });

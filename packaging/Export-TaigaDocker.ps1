@@ -1,7 +1,9 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Checkout,
-    [Parameter(Mandatory)][string]$Archive
+    [Parameter(Mandatory)][string]$Archive,
+    # Folder with the Dockerfile for TaigAYA's taiga-back (LDAP sign-in and account fixes).
+    [string]$BackContext = (Join-Path $PSScriptRoot 'taiga-back')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -19,6 +21,13 @@ $overrides = @('services:')
 foreach ($service in $services) {
     $source = $service.Value.image
     if (!$source) { throw "The $($service.Name) service requires a prebuilt image." }
+    if ($service.Name -eq 'taiga-back') {
+        # Needs network access for pip. The result ships in images.tar.
+        Write-Host "Building TaigAYA taiga-back (LDAP sign-in) from $source"
+        & $docker build --build-arg "TAIGA_BACK_IMAGE=$source" --tag 'taigaya/taiga-back:latest' $BackContext
+        if ($LASTEXITCODE) { throw 'Could not build the TaigAYA taiga-back image. Check network access for pip.' }
+        $source = 'taigaya/taiga-back:latest'
+    }
     if (!$sourceTags.ContainsKey($source)) {
         $details = & $docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{json .RootFS.Layers}}' $source
         if ($LASTEXITCODE -or $details -notmatch '^(sha256:([a-f0-9]{12})[a-f0-9]{52}) (linux/amd64 \[.+\])$') {
