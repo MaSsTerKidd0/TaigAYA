@@ -1,0 +1,24 @@
+# Local upstream checkouts have their own Git histories.
+/upstream/
+/data/
+/dist/
+
+# Dependencies and runtime output
+node_modules/
+*.log
+*.tmp
+
+# Local config and secrets (packaging/taigaya.env is a template and stays tracked)
+.env
+.env.*
+/taigaya.env
+*.local.env
+.claude/settings.local.json
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store

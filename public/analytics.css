@@ -1,0 +1,59 @@
+.analytics-icon {
+  border-bottom: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+  border-radius: 0 0 0 2px;
+  background: linear-gradient(currentColor, currentColor) 3px bottom / 2px 5px no-repeat,
+    linear-gradient(currentColor, currentColor) 7px bottom / 2px 9px no-repeat,
+    linear-gradient(currentColor, currentColor) 11px bottom / 2px 13px no-repeat;
+}
+
+.analytics-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+}
+.analytics-filter { display: grid; gap: 6px; flex: 0 1 18rem; min-width: 0; }
+.analytics-exports { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
+.analytics-feedback { margin-top: 14px; }
+.analytics-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.analytics-metrics > div { padding: 14px 16px; }
+.analytics-metrics dt { color: var(--muted); font-size: .875rem; font-weight: 600; }
+.analytics-metrics dd { margin: 6px 0 0; font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.analytics-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.analytics-chart { padding: 18px; }
+.analytics-chart p { margin-top: 6px; font-size: .875rem; }
+.analytics-chart ul { display: grid; gap: 13px; padding: 0; margin: 16px 0 0; list-style: none; }
+.analytics-chart ul:empty { margin: 0; }
+.analytics-progress { grid-column: 1 / -1; }
+.analytics-bar-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 12px; font-size: .875rem; }
+.analytics-bar-caption span { overflow-wrap: anywhere; }
+.analytics-bar-caption span + span { font-variant-numeric: tabular-nums; }
+.analytics-bar progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--activity-3);
+}
+.analytics-bar progress::-webkit-progress-bar { background: var(--soft); }
+.analytics-bar progress::-webkit-progress-value { background: currentColor; border-radius: 8px; }
+.analytics-bar progress::-moz-progress-bar { background: currentColor; border-radius: 8px; }
+.analytics-progress progress { color: var(--activity-4); }
+
+@media (max-width: 760px) {
+  .analytics-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .analytics-charts { grid-template-columns: minmax(0, 1fr); }
+  .analytics-exports { margin-inline-start: 0; }
+}

@@ -1,0 +1,960 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false" type="device">
+  <diagram id="window-map" name="01 Window map">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" background="#F1F5FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" vertex="1" value="TAIGAYA / SCREEN PLANNING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#284EB7;fontStyle=1;">
+          <mxGeometry x="56" y="36" width="1328" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" vertex="1" value="TaigAYA window map" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=38;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="56" y="63" width="1328" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" vertex="1" value="Pilot navigation for Developers, Project Leads, and Team Leads" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="57" y="120" width="1326" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="56" y="178" width="292" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="292" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="5" vertex="1" value="SCREEN" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="20" y="14" width="252" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="5" vertex="1" value="Sign in" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=24;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="20" y="43" width="252" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="5" vertex="1" value="Use a Taiga account to open the&#10;workspace." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="20" y="80" width="252" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="474" y="178" width="372" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="10" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#284EB7;strokeWidth=1.5;dashed=1;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="372" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="10" vertex="1" value="PROPOSED SCREEN" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#284EB7;fontStyle=1;">
+          <mxGeometry x="20" y="14" width="332" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="10" vertex="1" value="Projects" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=24;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="20" y="43" width="332" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="10" vertex="1" value="Open an assigned project. Team Leads can start&#10;a new one." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="20" y="80" width="332" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="972" y="178" width="408" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="15" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="408" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="15" vertex="1" value="SCREEN" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="20" y="14" width="368" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="15" vertex="1" value="Project workspace" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=24;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="20" y="43" width="368" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="15" vertex="1" value="Overview, My work, and Needs attention. Review the&#10;mission list." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="20" y="80" width="368" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="474" y="401" width="372" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="20" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="372" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="20" vertex="1" value="TEAM LEAD · DIALOG" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="20" y="14" width="332" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="20" vertex="1" value="New project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=24;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="20" y="43" width="332" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="20" vertex="1" value="Create a private project, then open Project team." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="20" y="80" width="332" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="474" y="587" width="372" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="25" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="372" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="25" vertex="1" value="TEAM LEAD · DIALOG" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="20" y="14" width="332" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="25" vertex="1" value="Project team" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=24;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="20" y="43" width="332" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="25" vertex="1" value="Assign Project Leads and Developers. Review&#10;pending invitations." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="20" y="80" width="332" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="972" y="401" width="408" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="30" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="408" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="30" vertex="1" value="DIALOG" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="20" y="14" width="368" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="30" vertex="1" value="Add mission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=24;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="20" y="43" width="368" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="30" vertex="1" value="Enter a title and due date. The project is fixed." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="20" y="80" width="368" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="972" y="587" width="408" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="35" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="408" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="35" vertex="1" value="DIALOG" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="20" y="14" width="368" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="35" vertex="1" value="Mission details" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=24;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="20" y="43" width="368" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="35" vertex="1" value="Review status, due date, and assignee. Leads can&#10;reassign." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="20" y="80" width="368" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="40" edge="1" parent="1" source="5" target="10" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#284EB7;dashed=0;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="41" edge="1" parent="1" source="10" target="15" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#284EB7;dashed=0;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="42" edge="1" parent="1" source="10" target="20" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#284EB7;dashed=0;exitX=0.50000;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="43" edge="1" parent="1" source="20" target="25" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#284EB7;dashed=0;exitX=0.50000;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="44" edge="1" parent="1" source="15" target="30" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#284EB7;dashed=0;exitX=0.47549;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.47549;entryY=0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="45" edge="1" parent="1" source="15" target="25" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#284EB7;dashed=0;exitX=0.07843;exitY=1.00000;exitDx=0;exitDy=0;entryX=1.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1004" y="355" />
+              <mxPoint x="907" y="355" />
+              <mxPoint x="907" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="46" edge="1" parent="1" source="15" target="35" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#284EB7;dashed=0;exitX=1.00000;exitY=0.55479;exitDx=0;exitDy=0;entryX=1.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1407" y="259" />
+              <mxPoint x="1407" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="47" parent="1" vertex="1" value="Sign in" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="358" y="212" width="105" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="1" vertex="1" value="Open project" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="851" y="212" width="115" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="1" vertex="1" value="New project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="681" y="348" width="133" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="1" vertex="1" value="Create and assign" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="680" y="547" width="140" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="1" vertex="1" value="Add mission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="1180" y="351" width="180" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="1" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#182A47;strokeColor=#182A47;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="56" y="401" width="340" height="316" as="geometry" />
+        </mxCell>
+        <mxCell id="53" parent="1" vertex="1" value="What stays in the project?" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=20;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="78" y="420" width="296" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="54" parent="1" vertex="1" value="Membership" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#BBD1FF;fontStyle=1;">
+          <mxGeometry x="78" y="474" width="296" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="55" parent="1" vertex="1" value="Open only the projects you’re assigned to." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#FFFFFF;fontStyle=0;">
+          <mxGeometry x="78" y="499" width="294" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="56" parent="1" vertex="1" value="Missions" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#BBD1FF;fontStyle=1;">
+          <mxGeometry x="78" y="553" width="296" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="57" parent="1" vertex="1" value="Create and read missions within one project." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#FFFFFF;fontStyle=0;">
+          <mxGeometry x="78" y="578" width="294" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="58" parent="1" vertex="1" value="Team setup" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#BBD1FF;fontStyle=1;">
+          <mxGeometry x="78" y="632" width="296" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="59" parent="1" vertex="1" value="Team Leads manage teams where they are&#10;project admins." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#FFFFFF;fontStyle=0;">
+          <mxGeometry x="78" y="657" width="294" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="60" parent="1" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="56" y="765" width="1324" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="61" parent="1" vertex="1" value="The proposed Projects screen gives users a clear starting point. The workspace and four dialogs build on workflows already available locally." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="69" y="769" width="1298" height="57" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="entry-projects" name="02 Sign-in &amp; projects">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" background="#F1F5FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" vertex="1" value="TAIGAYA / SCREEN PLANNING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#284EB7;fontStyle=1;">
+          <mxGeometry x="56" y="36" width="1328" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" vertex="1" value="Sign-in and project selection" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=38;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="56" y="63" width="1328" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" vertex="1" value="One entry path, with project creation available to Team Leads" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="57" y="120" width="1326" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="56" y="183" width="390" height="506" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="390" height="506" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#182A47;strokeColor=#182A47;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="390" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="5" vertex="1" value="TaigAYA / Sign in" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="18" y="8" width="354" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="5" vertex="1" value="Sign in to TaigAYA" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=27;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="73" width="342" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="5" vertex="1" value="Use your Taiga account." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=17;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="24" y="122" width="342" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="5" vertex="1" value="Username or email" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="177" width="342" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="202" width="342" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="5" vertex="1" value="name@example.org" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="36" y="205" width="318" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="5" vertex="1" value="Password" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="260" width="342" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="285" width="342" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="5" vertex="1" value="••••••••••••" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="36" y="288" width="318" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#284EB7;strokeColor=#284EB7;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="350" width="342" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="5" vertex="1" value="Sign in" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="27" y="351" width="336" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="421" width="342" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="5" vertex="1" value="Show a sign-in error by the form and keep the&#10;username." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="37" y="425" width="316" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="486" y="183" width="894" height="506" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="21" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="894" height="506" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="21" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#182A47;strokeColor=#182A47;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="894" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="21" vertex="1" value="TaigAYA / Projects" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="18" y="8" width="858" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="21" vertex="1" value="Projects" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=30;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="73" width="570" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="21" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#284EB7;strokeColor=#284EB7;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="708" y="77" width="162" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="21" vertex="1" value="New project" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="711" y="78" width="156" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="21" vertex="1" value="Find an assigned project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="141" width="350" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="21" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="166" width="350" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="21" vertex="1" value="Search project name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="36" y="169" width="326" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="21" vertex="1" value="Signed-in user and role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="580" y="155" width="290" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="21" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="227" width="846" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="21" vertex="1" value="Development Workflow" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="39" y="236" width="380" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="21" vertex="1" value="3 open missions" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="39" y="262" width="360" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="21" vertex="1" value="Developer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="530" y="244" width="147" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="21" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="713" y="242" width="141" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="21" vertex="1" value="Open project" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="716" y="243" width="135" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="21" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="311" width="846" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="21" vertex="1" value="Internal Tools" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="39" y="320" width="380" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="21" vertex="1" value="5 open missions" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="39" y="346" width="360" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="21" vertex="1" value="Project Lead" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="530" y="328" width="147" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="21" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="713" y="326" width="141" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="21" vertex="1" value="Open project" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="716" y="327" width="135" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="21" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="414" width="846" height="59" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="21" vertex="1" value="Empty state · No assigned projects yet. A Team Lead can create a project or add you to one." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="37" y="418" width="820" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="56" y="729" width="1324" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="1" vertex="1" value="Proposed · Start on a dedicated Projects screen. Show the user’s role per project and keep the current project switcher inside the workspace." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="69" y="733" width="1298" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="workspace-missions" name="03 Workspace &amp; missions">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" background="#F1F5FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" vertex="1" value="TAIGAYA / SCREEN PLANNING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#284EB7;fontStyle=1;">
+          <mxGeometry x="56" y="36" width="1328" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" vertex="1" value="Project workspace and missions" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=38;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="56" y="63" width="1328" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" vertex="1" value="A shared workspace with project-bound mission creation and role-based editing" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="57" y="120" width="1326" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="56" y="179" width="828" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="828" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#182A47;strokeColor=#182A47;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="828" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="5" vertex="1" value="TaigAYA / Development Workflow" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="18" y="8" width="792" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="5" vertex="1" style="rounded=0;arcSize=12;absoluteArcSize=1;fillColor=#E8EFF9;strokeColor=#E8EFF9;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="49" width="183" height="451" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="5" vertex="1" value="Projects" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#284EB7;fontStyle=1;">
+          <mxGeometry x="16" y="66" width="154" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="13" y="107" width="157" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="5" vertex="1" value="Development&#10;Workflow" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="23" y="112" width="137" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#284EB7;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="12" y="185" width="157" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="5" vertex="1" value="Overview" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#284EB7;fontStyle=1;">
+          <mxGeometry x="23" y="185" width="145" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="5" vertex="1" value="My work" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="23" y="229" width="145" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="5" vertex="1" value="Needs attention" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="23" y="273" width="145" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="5" vertex="1" value="Development Workflow" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=25;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="207" y="65" width="587" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="5" vertex="1" value="Project Lead · 6 open" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="207" y="106" width="276" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#284EB7;strokeColor=#284EB7;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="637" y="100" width="166" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="5" vertex="1" value="Add mission" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="640" y="101" width="160" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="207" y="157" width="143" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="5" vertex="1" value="Open" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="218" y="163" width="121" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="5" vertex="1" value="6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=22;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="218" y="187" width="121" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="358" y="157" width="143" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="5" vertex="1" value="Assigned to me" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="369" y="163" width="121" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="5" vertex="1" value="2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=22;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="369" y="187" width="121" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="509" y="157" width="143" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="5" vertex="1" value="Needs attention" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="520" y="163" width="121" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="5" vertex="1" value="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=22;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="520" y="187" width="121" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="660" y="157" width="143" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="5" vertex="1" value="Completed" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#4E607A;fontStyle=1;">
+          <mxGeometry x="671" y="163" width="121" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="5" vertex="1" value="4" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=22;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="671" y="187" width="121" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="5" vertex="1" value="Work items" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=20;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="207" y="246" width="280" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="207" y="288" width="345" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="5" vertex="1" value="Search work items" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="220" y="290" width="319" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="565" y="288" width="120" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="5" vertex="1" value="All types" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="568" y="289" width="114" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="207" y="343" width="596" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="5" vertex="1" style="rounded=0;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="207" y="343" width="596" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="5" vertex="1" value="Work item" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="219" y="344" width="198" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="5" vertex="1" value="Status" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="429" y="344" width="101" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="5" vertex="1" value="Assigned to" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="535" y="344" width="119" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="5" vertex="1" value="Due date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=13;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="669" y="344" width="115" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="5" vertex="1" value="#12 Release checklist" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="219" y="385" width="198" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="5" vertex="1" value="Ready" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="429" y="385" width="101" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="5" vertex="1" value="Dana" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="535" y="385" width="119" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="5" vertex="1" value="Dec 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="669" y="385" width="115" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="5" vertex="1" value="#13 Review API changes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="219" y="419" width="198" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="5" vertex="1" value="In progress" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="429" y="419" width="101" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="5" vertex="1" value="Noam" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="535" y="419" width="119" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="5" vertex="1" value="Dec 6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="669" y="419" width="115" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="5" vertex="1" value="Select a mission to open its details." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="207" y="466" width="596" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="53" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="925" y="179" width="455" height="413" as="geometry" />
+        </mxCell>
+        <mxCell id="54" parent="53" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="455" height="413" as="geometry" />
+        </mxCell>
+        <mxCell id="55" parent="53" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#182A47;strokeColor=#182A47;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="455" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="56" parent="53" vertex="1" value="Add mission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="18" y="8" width="419" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="57" parent="53" vertex="1" value="Project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="22" y="67" width="411" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="58" parent="53" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="22" y="92" width="411" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="59" parent="53" vertex="1" value="Development Workflow" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="34" y="95" width="387" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="60" parent="53" vertex="1" value="Title" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="22" y="142" width="411" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="61" parent="53" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="22" y="167" width="411" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="62" parent="53" vertex="1" value="Release checklist" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="34" y="170" width="387" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="63" parent="53" vertex="1" value="Due date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="22" y="217" width="411" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="64" parent="53" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="22" y="242" width="411" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="65" parent="53" vertex="1" value="Dec 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="34" y="245" width="387" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="66" parent="53" vertex="1" value="Description (optional)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="22" y="291" width="411" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="67" parent="53" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="22" y="316" width="411" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="68" parent="53" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="180" y="356" width="97" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="69" parent="53" vertex="1" value="Cancel" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="183" y="357" width="91" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="70" parent="53" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#284EB7;strokeColor=#284EB7;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="286" y="356" width="147" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="71" parent="53" vertex="1" value="Add mission" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="289" y="357" width="141" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="72" parent="1" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="56" y="715" width="828" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="73" parent="1" vertex="1" value="Project scope · Open a project first. The form shows it as read-only. Saving adds the new mission to that&#10;project, assigns it to its creator, and confirms where it was saved." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=17;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="69" y="719" width="802" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="74" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="925" y="613" width="455" height="264" as="geometry" />
+        </mxCell>
+        <mxCell id="75" parent="74" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="455" height="264" as="geometry" />
+        </mxCell>
+        <mxCell id="76" parent="74" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#182A47;strokeColor=#182A47;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="455" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="77" parent="74" vertex="1" value="Mission details" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="18" y="8" width="419" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="78" parent="74" vertex="1" value="#12 Release checklist" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=20;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="20" y="63" width="415" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="79" parent="74" vertex="1" value="Development Workflow · Due Dec 3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="20" y="97" width="415" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="80" parent="74" vertex="1" value="Confirm the release steps and rollback plan." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="20" y="126" width="415" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="81" parent="74" vertex="1" value="Status" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="20" y="152" width="159" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="82" parent="74" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="20" y="177" width="159" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="83" parent="74" vertex="1" value="Ready" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="32" y="180" width="135" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="84" parent="74" vertex="1" value="Assigned to (leads)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="191" y="152" width="244" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="85" parent="74" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="191" y="177" width="244" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="86" parent="74" vertex="1" value="Dana" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="203" y="180" width="220" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="87" parent="74" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#284EB7;strokeColor=#284EB7;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="282" y="221" width="153" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="88" parent="74" vertex="1" value="Save changes" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="285" y="222" width="147" height="31" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="team-lead-tools" name="04 Team Lead tools">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" background="#F1F5FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" vertex="1" value="TAIGAYA / SCREEN PLANNING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#284EB7;fontStyle=1;">
+          <mxGeometry x="56" y="36" width="1328" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" vertex="1" value="Project setup and team assignment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=38;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="56" y="63" width="1328" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" vertex="1" value="Available to Team Leads. Changing the team also requires Taiga project admin access." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="57" y="120" width="1326" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="56" y="183" width="468" height="504" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="468" height="504" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#182A47;strokeColor=#182A47;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="468" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="5" vertex="1" value="New project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="18" y="8" width="432" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="5" vertex="1" value="Project name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="75" width="420" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="100" width="420" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="5" vertex="1" value="Development Workflow" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="36" y="103" width="396" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="5" vertex="1" value="Description" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="157" width="420" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="182" width="420" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="5" vertex="1" value="Coordinate development and release work." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="36" y="185" width="396" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="5" vertex="1" value="Visibility" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="267" width="420" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="292" width="420" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="5" vertex="1" value="Private" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="36" y="295" width="396" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="186" y="357" width="93" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="5" vertex="1" value="Cancel" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="189" y="358" width="87" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#284EB7;strokeColor=#284EB7;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="291" y="357" width="153" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="5" vertex="1" value="Create project" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="294" y="358" width="147" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="5" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="426" width="420" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="5" vertex="1" value="After saving, open Project team for the new project." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="37" y="430" width="394" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" vertex="1" style="group;connectable=0;">
+          <mxGeometry x="583" y="183" width="797" height="504" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="24" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="797" height="504" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="24" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#182A47;strokeColor=#182A47;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="0" y="0" width="797" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="24" vertex="1" value="Project team / Development Workflow" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="18" y="8" width="761" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="24" vertex="1" value="Project members" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=23;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="68" width="749" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="24" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="117" width="749" height="157" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="24" vertex="1" style="rounded=0;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="117" width="749" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="24" vertex="1" value="Member" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="37" y="117" width="251" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="24" vertex="1" value="Project role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="290" y="117" width="173" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="24" vertex="1" value="Access" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="472" y="117" width="131" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="24" vertex="1" value="Action" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="617" y="117" width="139" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="24" vertex="1" value="Dana Cohen" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="37" y="154" width="251" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="24" vertex="1" value="Project Lead" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="290" y="154" width="173" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="24" vertex="1" value="Active" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="472" y="154" width="131" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="24" vertex="1" value="Change role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="617" y="154" width="139" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="24" vertex="1" value="Noam Levi" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="37" y="193" width="251" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="24" vertex="1" value="Developer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="290" y="193" width="173" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="24" vertex="1" value="Active" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="472" y="193" width="131" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="24" vertex="1" value="Change role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="617" y="193" width="139" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="24" vertex="1" value="dev@example.org" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="37" y="232" width="251" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="24" vertex="1" value="Developer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="290" y="232" width="173" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="24" vertex="1" value="Pending invite" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#855119;fontStyle=0;">
+          <mxGeometry x="472" y="232" width="131" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="24" vertex="1" value="Change role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="617" y="232" width="139" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="24" vertex="1" value="Assign to project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=20;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="294" width="749" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="24" vertex="1" value="Taiga account email" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="24" y="337" width="399" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="24" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="24" y="362" width="399" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="24" vertex="1" value="name@example.org" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="36" y="365" width="375" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="24" vertex="1" value="Project role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="436" y="337" width="337" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="24" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="436" y="362" width="337" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="53" parent="24" vertex="1" value="Developer / Project Lead" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="448" y="365" width="313" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="54" parent="24" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#284EB7;strokeColor=#284EB7;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="589" y="428" width="184" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="55" parent="24" vertex="1" value="Assign to project" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#FFFFFF;fontStyle=1;">
+          <mxGeometry x="592" y="429" width="178" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="56" edge="1" parent="1" source="5" target="24" style="edgeStyle=segmentEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#284EB7;dashed=0;exitX=1.00000;exitY=0.37897;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.37897;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="57" parent="1" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="56" y="728" width="1324" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="58" parent="1" vertex="1" value="A registered Taiga account gets project access when assigned. An unregistered email appears as pending until the invitation is accepted." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=17;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="69" y="732" width="1298" height="62" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="components-decisions" name="05 Components &amp; decisions">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" background="#F1F5FB">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" vertex="1" value="TAIGAYA / SCREEN PLANNING" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=14;fontColor=#284EB7;fontStyle=1;">
+          <mxGeometry x="56" y="36" width="1328" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" vertex="1" value="Components and role rules" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=38;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="56" y="63" width="1328" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" vertex="1" value="Use the same controls across windows and make project access visible" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=18;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="57" y="120" width="1326" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="56" y="175" width="1324" height="306" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" vertex="1" value="Role and action matrix" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=23;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="75" y="188" width="1282" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" vertex="1" style="rounded=0;arcSize=12;absoluteArcSize=1;fillColor=#E8EFFD;strokeColor=#E8EFFD;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="75" y="234" width="1284" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" vertex="1" value="Action" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="86" y="237" width="345" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" vertex="1" value="Developer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="444" y="237" width="257" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" vertex="1" value="Project Lead" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="716" y="237" width="264" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" vertex="1" value="Team Lead" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="994" y="237" width="354" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" vertex="1" value="Open projects" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="86" y="274" width="345" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" vertex="1" value="Assigned projects" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="444" y="274" width="257" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" vertex="1" value="Assigned projects" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="716" y="274" width="264" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" vertex="1" value="Assigned projects" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="994" y="274" width="354" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" vertex="1" style="rounded=0;arcSize=12;absoluteArcSize=1;fillColor=#F1F5FB;strokeColor=#F1F5FB;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="75" y="305" width="1284" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" vertex="1" value="Add a dated mission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="86" y="307" width="345" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" vertex="1" value="With Taiga permission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="444" y="307" width="257" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" vertex="1" value="With Taiga permission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="716" y="307" width="264" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" vertex="1" value="With Taiga permission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="994" y="307" width="354" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" vertex="1" value="Update mission status" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="86" y="340" width="345" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" vertex="1" value="With Taiga permission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="444" y="340" width="257" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" vertex="1" value="With Taiga permission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="716" y="340" width="264" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" vertex="1" value="With Taiga permission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="994" y="340" width="354" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" vertex="1" style="rounded=0;arcSize=12;absoluteArcSize=1;fillColor=#F1F5FB;strokeColor=#F1F5FB;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="75" y="371" width="1284" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" vertex="1" value="Reassign a mission" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="86" y="373" width="345" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" vertex="1" value="—" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="444" y="373" width="257" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" vertex="1" value="On their project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="716" y="373" width="264" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" vertex="1" value="Where they are project admin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="994" y="373" width="354" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" vertex="1" value="Create a project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="86" y="406" width="345" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" vertex="1" value="—" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="444" y="406" width="257" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" vertex="1" value="—" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="716" y="406" width="264" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" vertex="1" value="Create private project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="994" y="406" width="354" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="1" vertex="1" style="rounded=0;arcSize=12;absoluteArcSize=1;fillColor=#F1F5FB;strokeColor=#F1F5FB;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="75" y="437" width="1284" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" vertex="1" value="Assign project members" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="86" y="439" width="345" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" vertex="1" value="—" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="444" y="439" width="257" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" vertex="1" value="—" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="716" y="439" width="264" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" vertex="1" value="Where they are project admin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="994" y="439" width="354" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=#CDD9EA;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="56" y="510" width="646" height="316" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" vertex="1" value="Shared components" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=22;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="75" y="526" width="607" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" vertex="1" value="Project selector" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="75" y="573" width="606" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" vertex="1" value="Assigned projects, current project name, empty state." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="75" y="596" width="606" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="1" vertex="1" value="Work list" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="75" y="625" width="606" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="1" vertex="1" value="Search, type filter, status, assignee, due date." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="75" y="648" width="606" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="1" vertex="1" value="Form and dialog" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="75" y="677" width="606" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" vertex="1" value="Required inputs, validation, cancel, save feedback." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="75" y="700" width="606" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="1" vertex="1" value="Project team roster" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=16;fontColor=#162642;fontStyle=1;">
+          <mxGeometry x="75" y="729" width="606" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="1" vertex="1" value="Role selector, active members, pending invitations." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=15;fontColor=#4E607A;fontStyle=0;">
+          <mxGeometry x="75" y="752" width="606" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="1" vertex="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFF0D9;strokeColor=#D9B583;strokeWidth=1.5;dashed=0;html=0;editable=0;resizable=1;">
+          <mxGeometry x="734" y="510" width="646" height="316" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="1" vertex="1" value="Decisions for the pilot" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=22;fontColor=#855119;fontStyle=1;">
+          <mxGeometry x="753" y="526" width="608" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="1" vertex="1" value="Should each project have one Project Lead or several?" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=17;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="753" y="579" width="602" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="1" vertex="1" value="Can Developers update another person’s mission status?" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=17;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="753" y="633" width="602" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="53" parent="1" vertex="1" value="Which tabs from the superior’s designs belong in the pilot?" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;html=0;fontFamily=Segoe UI;fontSize=17;fontColor=#162642;fontStyle=0;">
+          <mxGeometry x="753" y="687" width="602" height="34" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

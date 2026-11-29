@@ -1,0 +1,45 @@
+TaigAYA for Windows x64
+
+1. Extract the entire ZIP to a folder you can write to.
+2. Open taigaya.env in Notepad. Set TAIGA_API_URL to your Taiga REST API
+   base URL, for example https://taiga.example.org/api/v1/.
+3. Set TAIGAYA_ADMIN_IDS to the numeric Taiga user ID of your first
+   administrator. For multiple IDs, use a comma-separated list.
+   TAIGAYA_TEAM_LEAD_IDS is optional.
+4. Double-click Start-TaigAYA.cmd and leave its window open.
+5. Open http://localhost:9100 in your browser and sign in with your
+   Taiga account. If you set a different port, use that port instead.
+
+The ZIP includes Node.js and the Excel export library. The computer
+needs access to your configured Taiga API on the internal network.
+Taiga accounts, projects and missions live on that API's server.
+The dashboard opens in a browser on the PC where you start it.
+
+When moving an existing TaigAYA installation, copy its data folder
+and configuration separately if you want to carry over local role
+and team assignments. Those settings apply to the same API base URL.
+For a new Taiga server, set IDs from that server and assign roles there.
+
+Close the TaigAYA window or press Ctrl+C to stop the app. For an update,
+extract the new ZIP into a new folder and bring over your configured
+taigaya.env and your data folder.
+
+Running Taiga locally with the Docker bundle
+
+1. Start Docker Desktop in Linux container mode with Docker Compose.
+2. Double-click Start-Taiga.cmd. It imports the included images and
+   starts Taiga on http://localhost:9000 with a fresh database.
+3. From a terminal in this folder, run Start-Taiga.cmd admin. Enter
+   the new username, email, and password when prompted. The command
+   shows the new account's numeric Taiga ID.
+4. Set TAIGAYA_ADMIN_IDS in taigaya.env. Keep the default API URL
+   for port 9000. Start TaigAYA and use the new account to sign in.
+
+If port 9000 is already occupied, run Start-Taiga.cmd start 9020 on
+the first launch, then set TAIGA_API_URL in taigaya.env to
+http://localhost:9020/api/v1/.
+
+Run Start-Taiga.cmd stop to stop the containers and keep their data.
+For a move to another PC, back up the Docker volumes and keep
+docker/taiga.local.env with them. It contains the generated database
+and Taiga secrets. The image archive starts a clean stack.

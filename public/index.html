@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaigAYA · Project dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/profile.css">
+  <link rel="stylesheet" href="/analytics.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <section class="login" id="login" hidden>
+    <div class="login-intro">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">T</span>TaigAYA</div>
+      <div><h1>Your team's work,<br>in one place.</h1><p>See what's moving, find what needs attention, and update work in Taiga.</p></div>
+    </div>
+    <div class="login-main">
+      <form id="login-form" class="login-form">
+        <h2>Sign in to TaigAYA</h2>
+        <p>Use your Taiga account.</p>
+        <label for="username">Username or email</label>
+        <input id="username" name="username" required autocomplete="username" autocapitalize="none" spellcheck="false">
+        <label for="password">Password</label>
+        <input id="password" name="password" required type="password" autocomplete="current-password">
+        <p class="error" id="login-error" role="alert" hidden></p>
+        <button class="primary" id="login-submit" type="submit">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar" aria-label="Project navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">T</span>TaigAYA</div>
+      <nav class="app-nav" aria-label="Workspace">
+        <button type="button" id="my-projects" class="nav-item" aria-current="page"><span class="nav-icon grid-icon" aria-hidden="true"></span>My projects</button>
+        <button type="button" id="my-profile" class="nav-item"><span class="nav-icon person-icon" aria-hidden="true"></span>My profile</button>
+        <button type="button" id="people-nav" class="nav-item" hidden><span class="nav-icon person-icon" aria-hidden="true"></span><span id="people-nav-label">My team</span></button>
+        <button type="button" id="user-roles" class="nav-item" hidden><span class="nav-icon person-icon" aria-hidden="true"></span>User roles</button>
+        <button type="button" id="analytics-nav" class="nav-item" hidden><span class="nav-icon analytics-icon" aria-hidden="true"></span>Analytics</button>
+      </nav>
+      <div class="project-control" id="project-controls" hidden>
+        <label for="project-select">Project</label>
+        <select id="project-select" disabled><option>Loading projects…</option></select>
+      </div>
+      <nav id="views" aria-label="Work views" hidden>
+        <button type="button" data-filter="all" class="nav-item" aria-current="page"><span class="nav-icon grid-icon" aria-hidden="true"></span>Overview</button>
+        <button type="button" data-filter="mine" class="nav-item"><span class="nav-icon person-icon" aria-hidden="true"></span>My work</button>
+        <button type="button" data-filter="attention" class="nav-item"><span class="nav-icon attention-icon" aria-hidden="true">!</span>Needs attention</button>
+        <button type="button" id="team-activity" class="nav-item" hidden><span class="nav-icon grid-icon" aria-hidden="true"></span>Team activity</button>
+      </nav>
+    </aside>
+
+    <div class="frame">
+      <header class="topbar">
+        <span id="page-name">My projects</span>
+        <div class="account">
+          <button type="button" id="account-profile" class="account-profile" aria-label="Open my profile"><span class="avatar" id="avatar" aria-hidden="true"></span><span class="account-text"><span id="account-name"></span><span id="account-role"></span></span></button>
+          <button type="button" id="sign-out" class="quiet">Sign out</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1" class="main">
+        <div class="notice" id="dashboard-error" role="alert" hidden><p></p><button id="retry" type="button" class="secondary">Try again</button></div>
+        <p class="state" id="dashboard-state" role="status">Loading your projects…</p>
+        <section id="projects-page" hidden aria-labelledby="projects-title">
+          <div class="page-intro">
+            <div><h1 id="projects-title">My projects</h1><p id="projects-summary" class="muted"></p></div>
+            <button type="button" id="new-project" class="primary" hidden>New project</button>
+          </div>
+          <div id="project-list" class="project-list"></div>
+          <p id="projects-empty" class="panel state" hidden>No projects are assigned to you yet.</p>
+        </section>
+        <section id="profile-page" hidden aria-labelledby="profile-name">
+          <div class="profile-heading">
+            <span class="avatar profile-avatar" id="profile-avatar" aria-hidden="true"></span>
+            <div><h1 id="profile-name"></h1><p class="muted" id="profile-handle"></p></div>
+          </div>
+          <section class="panel profile-settings" aria-labelledby="settings-heading">
+            <h2 id="settings-heading">Profile settings</h2>
+            <form id="profile-settings-form">
+              <div class="settings-options">
+                <div class="form-field"><label for="theme-choice">Theme</label><select id="theme-choice" name="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+                <fieldset class="avatar-options"><legend>Avatar</legend><div id="avatar-choices"></div></fieldset>
+              </div>
+              <div class="settings-footer"><p id="settings-message" role="status" hidden></p><button type="submit" class="primary" id="settings-save">Save settings</button></div>
+            </form>
+          </section>
+          <div id="profile-activity-slot"></div>
+        </section>
+        <section id="people-page" hidden aria-labelledby="people-title">
+          <div class="page-intro">
+            <div><h1 id="people-title">My team</h1><p id="people-summary" class="muted"></p></div>
+            <label id="people-filter-label" class="form-field" hidden>Team<select id="people-filter">
+              <option value="all">All teams</option><option value="software">Software</option><option value="avionics">Avionics</option><option value="takshaon">Takshaon</option><option value="unassigned">No team</option>
+            </select></label>
+          </div>
+          <div class="panel profile-settings">
+            <p id="people-status" class="muted" role="status" hidden></p>
+            <ul id="people-list" class="team-members"></ul>
+          </div>
+        </section>
+        <section id="roles-page" hidden aria-labelledby="roles-title">
+          <div class="page-intro">
+            <div><h1 id="roles-title">User roles</h1><p class="muted">Set a user's account role and team. Assign project roles under Project members.</p></div>
+          </div>
+          <div class="panel profile-settings">
+            <form id="role-lookup" class="account-role-controls">
+              <div class="form-field"><label for="role-username">Taiga username</label><input id="role-username" name="username" required maxlength="150" autocomplete="off"></div>
+              <button type="submit" class="secondary">Find user</button>
+            </form>
+            <p id="role-result" role="status" class="muted" hidden></p>
+            <form id="role-edit" class="account-role-controls" hidden>
+              <div class="form-field"><label for="role-choice">TaigAYA role</label><select id="role-choice" name="role">
+                <option value="developer">Developer</option><option value="team-lead">Team Lead</option><option value="admin">Admin</option>
+              </select></div>
+              <button type="submit" class="primary" id="role-save">Save role</button>
+            </form>
+            <form id="account-team-edit" class="account-role-controls" hidden>
+              <div class="form-field"><label for="account-team-choice">Team</label><select id="account-team-choice" name="team">
+                <option value="">No team</option><option value="software">Software</option><option value="avionics">Avionics</option><option value="takshaon">Takshaon</option>
+              </select></div>
+              <button type="submit" class="primary" id="account-team-save">Save team</button>
+            </form>
+            <p id="role-feedback" role="status" class="muted" hidden></p>
+          </div>
+        </section>
+        <section id="analytics-page" hidden aria-labelledby="analytics-title">
+          <div class="page-intro">
+            <div><h1 id="analytics-title">Analytics</h1><p class="muted">Mission status, progress, and team workload.</p></div>
+          </div>
+          <div class="panel analytics-toolbar">
+            <div class="analytics-filter">
+              <label for="analytics-project">Project</label>
+              <select id="analytics-project" disabled><option value="">All accessible projects</option></select>
+            </div>
+            <button class="secondary" type="button" id="analytics-refresh">Refresh</button>
+            <div class="analytics-exports" role="group" aria-label="Export to Excel">
+              <button class="primary" type="button" id="export-xlsx" disabled>Export .xlsx</button>
+              <button class="secondary" type="button" id="export-xls" disabled>Export .xls</button>
+            </div>
+          </div>
+          <p class="state" id="analytics-status" role="status" hidden></p>
+          <p class="error analytics-feedback" id="analytics-error" role="alert" hidden></p>
+          <div id="analytics-content" hidden>
+            <dl class="analytics-metrics" aria-label="Mission totals">
+              <div class="panel"><dt>Total missions</dt><dd id="analytics-total"></dd></div>
+              <div class="panel"><dt>Open</dt><dd id="analytics-open"></dd></div>
+              <div class="panel"><dt>Completed</dt><dd id="analytics-completed"></dd></div>
+              <div class="panel"><dt>Overdue</dt><dd id="analytics-overdue"></dd></div>
+            </dl>
+            <div class="analytics-charts">
+              <section class="panel analytics-chart" aria-labelledby="analytics-status-title">
+                <h2 id="analytics-status-title">Missions by status</h2>
+                <ul id="analytics-status-chart"></ul>
+                <p class="muted" id="analytics-no-missions" hidden>No missions in this view.</p>
+              </section>
+              <section class="panel analytics-chart" aria-labelledby="analytics-team-title">
+                <h2 id="analytics-team-title">Open missions by team</h2>
+                <p class="muted">Based on the primary assignee’s team.</p>
+                <ul id="analytics-team-chart"></ul>
+              </section>
+              <section class="panel analytics-chart analytics-progress" aria-labelledby="analytics-progress-title">
+                <h2 id="analytics-progress-title">Project progress</h2>
+                <ul id="analytics-project-chart"></ul>
+              </section>
+            </div>
+          </div>
+        </section>
+        <section id="activity-page" hidden aria-labelledby="team-activity-heading">
+          <div class="page-intro">
+            <div><h1 id="team-activity-heading">Team activity</h1><p id="activity-project-name" class="muted"></p></div>
+            <button type="button" class="secondary" id="back-to-project">Back to project</button>
+          </div>
+          <div id="team-activity-slot"></div>
+        </section>
+        <section id="activity-panel" class="panel activity-panel" hidden aria-labelledby="activity-heading">
+          <div class="activity-header">
+            <div><h2 id="activity-heading">Mission activity</h2><p id="activity-total" class="muted"></p></div>
+            <div class="activity-filters">
+              <label id="activity-project-label" for="activity-project">Project<select id="activity-project"></select></label>
+              <label id="activity-member-label" for="activity-member">Team member<select id="activity-member"></select></label>
+            </div>
+          </div>
+          <p id="activity-message" role="status" hidden></p>
+          <div id="activity-content" hidden>
+            <div class="calendar-scroll" role="region" aria-label="Mission activity over the past year" tabindex="0">
+              <div id="activity-calendar" class="activity-calendar"></div>
+            </div>
+            <div class="calendar-legend" aria-label="Calendar color scale"><span>Fewer changes</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More changes</span></div>
+            <div class="activity-list-header"><h2 id="activity-list-heading">Recent status changes</h2><button type="button" class="quiet" id="clear-activity-day" hidden>Show all days</button></div>
+            <ol id="activity-list" class="activity-list"></ol>
+            <p id="activity-empty" class="muted" hidden></p>
+            <button type="button" class="secondary" id="more-activity" hidden>Show more</button>
+          </div>
+        </section>
+        <div id="project-dashboard" hidden>
+          <section class="project-heading" aria-labelledby="project-title">
+            <div><h1 id="project-title"></h1><p id="project-summary"></p></div>
+            <div class="project-actions">
+              <button class="hero-primary" type="button" id="new-mission" hidden>Add mission</button>
+              <button class="refresh" type="button" id="project-team">Project members</button>
+              <button class="refresh" type="button" id="refresh">Refresh</button>
+            </div>
+          </section>
+          <p class="confirmation" id="mission-confirmation" role="status" hidden></p>
+          <div class="metrics" id="metrics" aria-label="Work summary">
+            <button type="button" class="metric" data-filter="open"><span class="metric-label"><span class="metric-icon open-icon" aria-hidden="true">◫</span>Open work</span><strong id="open-count">0</strong></button>
+            <button type="button" class="metric" data-filter="mine"><span class="metric-label"><span class="metric-icon mine-icon" aria-hidden="true">◎</span>Assigned to me</span><strong id="mine-count">0</strong></button>
+            <button type="button" class="metric" data-filter="attention"><span class="metric-label"><span class="metric-icon warning-icon" aria-hidden="true">!</span>Needs attention</span><strong id="attention-count">0</strong></button>
+            <button type="button" class="metric" data-filter="done"><span class="metric-label"><span class="metric-icon done-icon" aria-hidden="true">✓</span>Completed</span><strong id="done-count">0</strong></button>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel work-panel" aria-labelledby="work-title">
+              <div class="panel-heading"><h2 id="work-title">Work items</h2><span id="work-count" class="count"></span></div>
+              <div class="toolbar">
+                <label class="search"><span class="sr-only">Search work items</span><input type="search" id="search" placeholder="Search work items"></label>
+                <label><span class="sr-only">Work item type</span><select id="type-filter"><option value="all">All types</option></select></label>
+                <button type="button" id="reset-filters" class="quiet" hidden>Clear filters</button>
+              </div>
+              <div class="table-scroll" id="table-scroll">
+                <table aria-labelledby="work-title">
+                  <thead><tr><th scope="col">Work item</th><th scope="col">Status</th><th scope="col">Assigned to</th><th scope="col">Due date</th></tr></thead>
+                  <tbody id="items"></tbody>
+                </table>
+              </div>
+              <p id="work-empty" class="state" role="status" hidden></p>
+              <div class="pages" id="pages" hidden><button type="button" id="previous" class="secondary">Previous</button><span id="page-label"></span><button type="button" id="next" class="secondary">Next</button></div>
+            </section>
+
+            <div class="insights">
+              <section class="panel insight" aria-labelledby="progress-title">
+                <h2 id="progress-title">Project progress</h2>
+                <div class="progress-value"><strong id="progress-percent">0%</strong><span>complete</span></div>
+                <progress id="project-progress" max="100" value="0" aria-label="Work items completed"></progress>
+                <p class="muted" id="progress-label"></p>
+              </section>
+              <section class="panel insight" aria-labelledby="attention-title">
+                <h2 id="attention-title">Needs attention</h2>
+                <button class="attention-row" type="button" data-filter="blocked"><span><i class="risk-dot blocked" aria-hidden="true"></i>Blocked</span><strong id="blocked-count">0</strong></button>
+                <button class="attention-row" type="button" data-filter="overdue"><span><i class="risk-dot overdue" aria-hidden="true"></i>Overdue</span><strong id="overdue-count">0</strong></button>
+              </section>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only" id="announcement" role="status"></p>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-heading"><span id="detail-reference" class="detail-reference"></span><button type="button" id="close-detail" class="quiet">Close</button></div>
+    <h2 id="detail-title"></h2>
+    <p id="detail-meta" class="muted"></p>
+    <p id="detail-description" class="description"></p>
+    <form id="status-form" hidden>
+      <div class="form-field"><label for="status">Status</label><select id="status" required></select></div>
+      <div class="form-field" id="assign-mission" hidden><label for="mission-assignee">Assigned to</label><select id="mission-assignee"></select></div>
+      <button id="save-status" class="primary" type="submit">Save changes</button>
+    </form>
+    <p class="error" id="detail-error" role="alert" hidden></p>
+  </dialog>
+
+  <dialog id="mission-dialog" aria-labelledby="mission-title-heading">
+    <h2 id="mission-title-heading">Add mission</h2>
+    <form id="mission-form" class="action-form">
+      <label for="mission-project">Project</label>
+      <input id="mission-project" class="locked-field" readonly>
+      <label for="mission-title">Title</label>
+      <input id="mission-title" name="subject" maxlength="500" required autofocus>
+      <label for="mission-date">Due date</label>
+      <input id="mission-date" name="due_date" type="date" required>
+      <label for="mission-description">Description <span class="muted">(optional)</span></label>
+      <textarea id="mission-description" name="description" rows="3" maxlength="4000"></textarea>
+      <p id="mission-error" class="error" role="alert" hidden></p>
+      <div class="form-actions"><button type="button" class="quiet" data-close="mission-dialog">Cancel</button><button type="submit" class="primary">Add mission</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" aria-labelledby="new-project-heading">
+    <h2 id="new-project-heading">New project</h2>
+    <form id="project-form" class="action-form">
+      <label for="new-project-name">Project name</label>
+      <input id="new-project-name" name="name" maxlength="200" required>
+      <label for="new-project-description">Description</label>
+      <textarea id="new-project-description" name="description" rows="3" maxlength="2000" required></textarea>
+      <p id="project-error" class="error" role="alert" hidden></p>
+      <div class="form-actions"><button type="button" class="quiet" data-close="project-dialog">Cancel</button><button type="submit" class="primary">Create project</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="team-dialog" aria-labelledby="team-heading">
+    <div class="detail-heading"><h2 id="team-heading">Project members</h2><button type="button" class="quiet" data-close="team-dialog">Close</button></div>
+    <p id="team-project" class="muted dialog-context"></p>
+    <p id="team-status" class="muted" role="status" hidden></p>
+    <ul id="team-members" class="team-members"></ul>
+    <form id="team-form" class="action-form">
+      <label for="team-email">Taiga account email</label>
+      <input id="team-email" name="email" type="email" maxlength="254" required>
+      <label for="team-role">Project role</label>
+      <select id="team-role" name="role"><option value="developer">Developer</option><option value="project-lead">Project Lead</option></select>
+      <div class="form-actions"><button type="submit" class="primary">Assign to project</button></div>
+    </form>
+    <p id="team-error" class="error" role="alert" hidden></p>
+  </dialog>
+  <p class="state" id="boot" role="status">Opening TaigAYA…</p>
+</body>
+</html>
