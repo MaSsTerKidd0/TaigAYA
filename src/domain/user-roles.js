@@ -1,17 +1,17 @@
+// TaigAYA's own view of people: each Taiga user's team, role and worker ID,
+// plus teams. Taiga stays the source of truth for accounts and projects.
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { WorkError, listTaiga } from './project-work.js';
+import { WorkError } from '../errors.js';
+import { listTaiga } from '../taiga/client.js';
 import { isRole, placementFor, roleCatalog, roleIds, scopeOf } from './access.js';
 import { registerTaigaUser, validateNewUser } from './accounts.js';
-import { openStore } from './store.js';
+import { openStore } from '../store/store.js';
+import { expandUsername, workerIdOf } from '../../shared/worker-id.js';
 
 const reservedTeamIds = new Set(['all', 'unassigned', 'no-team', 'none']);
-
-function configuredIds(variable) {
-  return new Set((process.env[variable] || '').split(',').map(Number)
-    .filter((id) => Number.isSafeInteger(id) && id > 0));
-}
+const defaultDataDir = fileURLToPath(new URL('../../data/', import.meta.url));
 
 function positiveId(id) {
   return Number.isSafeInteger(id) && id > 0;
@@ -37,13 +37,11 @@ async function taigaUser(call, path) {
   return user;
 }
 
-export function createRoleStore(upstream) {
-  const adminIds = configuredIds('TAIGAYA_ADMIN_IDS');
-  const teamLeadIds = configuredIds('TAIGAYA_TEAM_LEAD_IDS');
+export function createRoleStore({ upstream, adminIds, teamLeadIds, dataDir, defaultPassword }) {
   const identity = new URL(upstream);
   if (identity.href === 'http://127.0.0.1:9000/api/v1/') identity.hostname = 'localhost';
   const instance = createHash('sha256').update(identity.href).digest('hex');
-  const directory = join(process.env.TAIGAYA_ROLE_DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url)), instance);
+  const directory = join(dataDir || defaultDataDir, instance);
   const store = openStore(directory, roleIds);
 
   // Teams --------------------------------------------------------------------
@@ -104,7 +102,10 @@ export function createRoleStore(upstream) {
   }
 
   function identityOf(user) {
-    return { id: user.id, username: user.username, name: user.full_name_display || user.full_name || user.username };
+    return {
+      id: user.id, username: user.username, workerId: workerIdOf(user.username),
+      name: user.full_name_display || user.full_name || user.username,
+    };
   }
 
   // Taiga only returns an email to the user themself or a Taiga superuser.
@@ -129,7 +130,7 @@ export function createRoleStore(upstream) {
 
   async function person(row) {
     return {
-      id: row.id, username: row.username, name: row.name || row.username,
+      id: row.id, username: row.username, workerId: workerIdOf(row.username), name: row.name || row.username,
       team: row.team ?? null, role: await roleFor(row.id),
     };
   }
@@ -189,8 +190,9 @@ export function createRoleStore(upstream) {
 
   async function lookup(call, actorId, username) {
     await requireCapability(call, actorId, 'users.assignTeam', 'Only an Admin can manage account roles.');
-    const name = username?.trim();
-    if (!name || name.length > 150) throw new WorkError(400, 'Enter a Taiga username.');
+    // A bare worker ID is short for its "p<ID>" username.
+    const name = expandUsername(username);
+    if (!name || name.length > 150) throw new WorkError(400, 'Enter a worker ID or username.');
     const user = await taigaUser(call, 'users/by_username?' + new URLSearchParams({ username: name }));
     await remember(user);
     return describe(user, actorId);
@@ -234,7 +236,7 @@ export function createRoleStore(upstream) {
   // Team Leads always place new users in their own team (see access.js).
   async function createUser(call, register, actorId, body) {
     await requireCapability(call, actorId, 'users.create', 'Your role cannot create users.');
-    const fields = validateNewUser(body);
+    const fields = validateNewUser(body, defaultPassword);
     const actor = await actorFor(actorId);
     const placement = placementFor(actor, {
       team: body?.team === undefined || body?.team === '' ? null : body.team,
@@ -246,12 +248,18 @@ export function createRoleStore(upstream) {
       store.saveIdentity({ ...identityOf(user), email: fields.email });
       store.setRole(user.id, placement.role);
       store.setTeam(user.id, placement.team);
+      store.setMustChangePassword(user.id, true);
     });
     return { ...(await describe(user, actorId)), createdBy: roleCatalog[actor.role].label };
   }
 
+  // Starting-password state, set by createUser and cleared on the first real password.
+  const mustChangePassword = (id) => positiveId(id) && store.mustChangePassword(id);
+  const passwordChanged = (id) => store.setMustChangePassword(id, false);
+
   return {
     roleFor, teamFor, actorFor, remember, directoryFor, requireCapability, lookup, assign, assignTeam,
     listTeams, createTeam, renameTeam, createUser, memberCandidates, memberTarget,
+    mustChangePassword, passwordChanged,
   };
 }

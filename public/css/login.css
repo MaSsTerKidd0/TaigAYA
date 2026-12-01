@@ -1,0 +1,11 @@
+/* Sign-in and first-password screens. */
+.login-main { position: relative; }
+.theme-picker { position: absolute; top: 18px; right: 22px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .875rem; }
+.theme-picker select { width: auto; min-height: 34px; padding: 4px 30px 4px 10px; font-size: .875rem; }
+.login-form .quiet { margin-top: 8px; }
+.password-rules { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: .875rem; color: var(--muted); }
+.password-rules li::before { content: '○'; display: inline-block; width: 1.4em; }
+.password-rules li[data-met="true"] { color: #15803d; }
+.password-rules li[data-met="true"]::before { content: '✓'; }
+[data-theme="dark"] .password-rules li[data-met="true"] { color: #86efac; }
+.field-hint { margin: 6px 0 0; font-size: .875rem; }

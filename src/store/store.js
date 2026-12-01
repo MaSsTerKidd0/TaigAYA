@@ -19,6 +19,15 @@ function readText(file) {
   }
 }
 
+// Columns added after the first release. Each runs once on an older database.
+function migrate(db) {
+  const columns = new Set(db.prepare('PRAGMA table_info(users)').all().map((column) => column.name));
+  if (!columns.has('must_change_password')) {
+    // 1 = the account still has the shared starting password from Add user.
+    db.exec('ALTER TABLE users ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0');
+  }
+}
+
 export function openStore(directory, roleIds) {
   mkdirSync(directory, { recursive: true });
   const db = new DatabaseSync(join(directory, 'taigaya.db'));
@@ -44,6 +53,7 @@ export function openStore(directory, roleIds) {
     );
     CREATE INDEX IF NOT EXISTS users_team ON users(team_id);
   `);
+  migrate(db);
 
   const statements = {
     meta: db.prepare('SELECT value FROM meta WHERE key = ?'),
@@ -63,6 +73,8 @@ export function openStore(directory, roleIds) {
     ensure: db.prepare('INSERT INTO users (id) VALUES (?) ON CONFLICT(id) DO NOTHING'),
     setTeam: db.prepare('UPDATE users SET team_id = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?'),
     setRole: db.prepare('UPDATE users SET role = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?'),
+    mustChange: db.prepare('SELECT must_change_password AS value FROM users WHERE id = ?'),
+    setMustChange: db.prepare('UPDATE users SET must_change_password = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?'),
   };
 
   function transaction(work) {
@@ -141,6 +153,11 @@ export function openStore(directory, roleIds) {
     setRole: (id, role) => {
       statements.ensure.run(id);
       statements.setRole.run(role, id);
+    },
+    mustChangePassword: (id) => statements.mustChange.get(id)?.value === 1,
+    setMustChangePassword: (id, value) => {
+      statements.ensure.run(id);
+      statements.setMustChange.run(value ? 1 : 0, id);
     },
     close: () => db.close(),
   };

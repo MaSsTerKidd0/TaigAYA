@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TaigAYA · Project dashboard</title>
-  <link rel="stylesheet" href="/dashboard.css">
-  <link rel="stylesheet" href="/profile.css">
-  <link rel="stylesheet" href="/analytics.css">
-  <script type="module" src="/dashboard.js"></script>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/login.css">
+  <link rel="stylesheet" href="/css/profile.css">
+  <link rel="stylesheet" href="/css/analytics.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script type="module" src="/js/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -17,15 +19,38 @@
       <div><h1>Your team's work,<br>in one place.</h1><p>See what's moving, find what needs attention, and update work in Taiga.</p></div>
     </div>
     <div class="login-main">
+      <label class="theme-picker" for="login-theme">Theme
+        <select id="login-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
       <form id="login-form" class="login-form">
         <h2>Sign in to TaigAYA</h2>
-        <p id="login-hint">Use your Taiga account.</p>
-        <label for="username">Username or email</label>
+        <p id="login-hint">Use your ID or username.</p>
+        <label for="username">ID or username</label>
         <input id="username" name="username" required autocomplete="username" autocapitalize="none" spellcheck="false">
         <label for="password">Password</label>
         <input id="password" name="password" required type="password" autocomplete="current-password">
         <p class="error" id="login-error" role="alert" hidden></p>
         <button class="primary" id="login-submit" type="submit">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="login" id="password-change" hidden aria-labelledby="password-change-heading">
+    <div class="login-intro">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">T</span>TaigAYA</div>
+      <div><h1>Welcome.<br>Pick your password.</h1><p>You signed in with the starting password. Choose your own before you continue.</p></div>
+    </div>
+    <div class="login-main">
+      <form id="password-change-form" class="login-form">
+        <h2 id="password-change-heading">Choose a new password</h2>
+        <label for="new-password">New password</label>
+        <input id="new-password" name="password" type="password" required maxlength="256" autocomplete="new-password" aria-describedby="password-rules">
+        <ul id="password-rules" class="password-rules" aria-label="Password rules"></ul>
+        <label for="confirm-password">Type it again</label>
+        <input id="confirm-password" type="password" required maxlength="256" autocomplete="new-password">
+        <p class="error" id="password-change-error" role="alert" hidden></p>
+        <button class="primary" id="password-change-submit" type="submit">Save password</button>
+        <button class="quiet" id="password-change-cancel" type="button">Sign out</button>
       </form>
     </div>
   </section>
@@ -120,7 +145,7 @@
           <div class="panel profile-settings">
             <h2 class="panel-subtitle">Account role and team</h2>
             <form id="role-lookup" class="account-role-controls">
-              <div class="form-field"><label for="role-username">Taiga username</label><input id="role-username" name="username" required maxlength="150" autocomplete="off"></div>
+              <div class="form-field"><label for="role-username">ID or username</label><input id="role-username" name="username" required maxlength="150" autocomplete="off"></div>
               <button type="submit" class="secondary">Find user</button>
             </form>
             <p id="role-result" role="status" class="muted" hidden></p>
@@ -309,12 +334,9 @@
     <form id="user-form" class="action-form">
       <label for="new-user-name">Full name</label>
       <input id="new-user-name" name="full_name" maxlength="36" required autocomplete="off">
-      <label for="new-user-username">Username</label>
-      <input id="new-user-username" name="username" maxlength="150" required pattern="[A-Za-z0-9_.\-]+" autocomplete="off" autocapitalize="none" spellcheck="false">
-      <label for="new-user-email">Email <span class="muted">(optional)</span></label>
-      <input id="new-user-email" name="email" type="email" maxlength="254" autocomplete="off" placeholder="Leave empty to use username@taigaya.local">
-      <label for="new-user-password">Starting password</label>
-      <input id="new-user-password" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password">
+      <label for="new-user-worker-id">ID</label>
+      <input id="new-user-worker-id" name="workerId" maxlength="20" required pattern="[0-9]{1,20}" inputmode="numeric" autocomplete="off" aria-describedby="new-user-username">
+      <p id="new-user-username" class="muted field-hint"></p>
       <div class="form-row" id="user-placement">
         <div class="form-field"><label for="new-user-team">Team</label><select id="new-user-team" name="team"><option value="">No team</option></select></div>
         <div class="form-field"><label for="new-user-role">TaigAYA role</label><select id="new-user-role" name="role">

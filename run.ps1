@@ -7,6 +7,8 @@ param(
     [string]$TeamLeadIds,
     [AllowEmptyString()]
     [string]$AdminIds,
+    # Starting password for Add user. Defaults to $env:TAIGAYA_DEFAULT_PASSWORD.
+    [string]$DefaultPassword,
     [switch]$StartTaiga
 )
 
@@ -90,6 +92,7 @@ $settings = @{
     TAIGAYA_PORT = [string]$Port
     TAIGAYA_TEAM_LEAD_IDS = $TeamLeadIds
     TAIGAYA_ADMIN_IDS = $AdminIds
+    TAIGAYA_DEFAULT_PASSWORD = if ($PSBoundParameters.ContainsKey('DefaultPassword')) { $DefaultPassword } else { $env:TAIGAYA_DEFAULT_PASSWORD }
 }
 $previous = @{}
 foreach ($name in $settings.Keys) { $previous[$name] = Get-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue }

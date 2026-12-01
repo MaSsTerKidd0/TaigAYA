@@ -1,4 +1,9 @@
-const $ = (id) => document.getElementById(id);
+// My profile: theme and avatar settings, and the mission activity calendar
+// (also used by Team activity).
+import { $ } from '../core/dom.js';
+import { applyTheme, storedTheme } from '../core/theme.js';
+import { personHandle } from '../core/labels.js';
+
 const presets = [
   ['initials', 'Initials'],
   ['software', 'Software', '/avatars/software.png'],
@@ -34,7 +39,6 @@ function showAvatar(element, key, name) {
 }
 
 export function createProfile({ node, request, message, handleFailure }) {
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   let user;
   let preferences = defaultPreferences;
   let preferenceLoad;
@@ -45,14 +49,9 @@ export function createProfile({ node, request, message, handleFailure }) {
   let selectedDay;
   let itemLimit = 15;
 
-  function showTheme() {
-    document.documentElement.dataset.theme = preferences.theme === 'system'
-      ? (systemTheme.matches ? 'dark' : 'light') : preferences.theme;
-  }
-
   function renderPreferences() {
-    showTheme();
     if (!user) return;
+    applyTheme(preferences.theme);
     const name = displayName(user);
     for (const id of ['avatar', 'profile-avatar']) {
       showAvatar($(id), preferences.avatar, name);
@@ -63,18 +62,16 @@ export function createProfile({ node, request, message, handleFailure }) {
     }
   }
 
-  systemTheme.addEventListener('change', showTheme);
-  showTheme();
-
   function setUser(nextUser) {
     preferenceLoad?.abort();
     stopActivity();
     user = nextUser;
-    preferences = defaultPreferences;
+    // Until the saved settings load, keep the theme this browser last used.
+    preferences = { ...defaultPreferences, theme: storedTheme() };
     renderPreferences();
     if (!user) return;
     $('profile-name').textContent = displayName(user);
-    $('profile-handle').textContent = '@' + user.username;
+    $('profile-handle').textContent = personHandle(user);
     $('avatar-choices').replaceChildren(...presets.map(([key, label]) => {
       const option = node('label', 'avatar-option');
       const radio = node('input', 'sr-only');
@@ -92,7 +89,7 @@ export function createProfile({ node, request, message, handleFailure }) {
     message($('settings-message'), '');
     request('/api/profile/preferences', { signal: load.signal }).then(({ data }) => {
       if (load.signal.aborted) return;
-      preferences = data;
+      preferences = data.saved === false ? { ...data, theme: storedTheme() } : data;
       renderPreferences();
     }).catch((error) => {
       if (!load.signal.aborted) handleFailure(error, 'settings-message');

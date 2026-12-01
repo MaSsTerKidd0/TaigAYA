@@ -1,4 +1,4 @@
-import XLSX from './vendor/sheetjs-0.20.3.cjs';
+import XLSX from '../../vendor/sheetjs-0.20.3.cjs';
 
 const formats = new Map([
   ['xlsx', { bookType: 'xlsx', type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', maxRows: 1_048_576 }],

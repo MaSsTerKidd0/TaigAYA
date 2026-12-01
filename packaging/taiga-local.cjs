@@ -8,6 +8,12 @@ const { parseEnv } = require('node:util');
 const envFile = join(__dirname, 'taiga.local.env');
 const ldapEnvFile = join(__dirname, 'taiga-ldap.env');
 const secret = () => randomBytes(32).toString('hex');
+// Creates or resets the "admin" superuser. The password comes from an env var so it never
+// appears in a command line. Keep in sync with tools/Set-TaigaAdmin.ps1.
+const adminScript = "import os; from django.contrib.auth import get_user_model; U = get_user_model(); " +
+  "u = U.objects.filter(username='admin').first() or U(username='admin', email='admin@taigaya.local', full_name='Admin'); " +
+  "u.is_active = True; u.is_superuser = True; setattr(u, 'verified_email', True); " +
+  "u.set_password(os.environ['TAIGAYA_ADMIN_PASSWORD']); u.save(); print(u.id)";
 
 function settings(action, port) {
   if (!existsSync(envFile)) {
@@ -33,9 +39,10 @@ function settings(action, port) {
 }
 
 async function run() {
-  const [action = 'start', requestedPort, ...extra] = process.argv.slice(2);
-  if (!['start', 'stop', 'admin'].includes(action) || (requestedPort && action !== 'start') || extra.length) {
-    throw new Error('Usage: Start-Taiga.cmd [start [port] | admin | stop]');
+  const [action = 'start', argument, ...extra] = process.argv.slice(2);
+  const requestedPort = action === 'start' ? argument : undefined;
+  if (!['start', 'stop', 'admin'].includes(action) || (argument && action === 'stop') || extra.length) {
+    throw new Error('Usage: Start-Taiga.cmd [start [port] | admin [password] | stop]');
   }
   if (requestedPort && (!/^\d{1,5}$/.test(requestedPort) || Number(requestedPort) < 1 || Number(requestedPort) > 65535)) {
     throw new Error('Choose a port between 1 and 65535.');
@@ -68,10 +75,12 @@ async function run() {
     return;
   }
   if (action === 'admin') {
-    compose('exec', 'taiga-back', 'python', 'manage.py', 'createsuperuser');
-    console.log('Taiga administrator IDs for TAIGAYA_ADMIN_IDS in taigaya.env');
-    compose('exec', '-T', 'taiga-back', 'python', 'manage.py', 'shell', '-c',
-      'from django.contrib.auth import get_user_model; print(*get_user_model().objects.filter(is_superuser=True).values_list("id", "username"), sep="\\n")');
+    // Simple on purpose: the admin account is for setup and is not forced to change it.
+    const password = argument || 'admin';
+    console.log('Setting up the Taiga account "admin". Its ID (for TAIGAYA_ADMIN_IDS in taigaya.env):');
+    environment.TAIGAYA_ADMIN_PASSWORD = password;
+    compose('exec', '-T', '-e', 'TAIGAYA_ADMIN_PASSWORD', 'taiga-back', 'python', 'manage.py', 'shell', '-c', adminScript);
+    console.log(`Sign in to TaigAYA as admin with password "${password}".`);
     return;
   }
 
@@ -96,7 +105,7 @@ async function run() {
       const result = await fetch(`${api}projects`, { signal: AbortSignal.timeout(2000) });
       if (result.ok) {
         console.log(`Local Taiga API is ready at ${api}`);
-        console.log('For a new database, run Start-Taiga.cmd admin to create an administrator.');
+        console.log('For a new database, run Start-Taiga.cmd admin to create the admin account (password: admin).');
         console.log('Set TAIGA_API_URL and TAIGAYA_ADMIN_IDS in taigaya.env, then run Start-TaigAYA.cmd.');
         return;
       }

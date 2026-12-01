@@ -1,8 +1,12 @@
+// Projects, missions and project members, on top of the Taiga API.
+import { WorkError } from '../errors.js';
+import { listTaiga, taigaData as data } from '../taiga/client.js';
+import { projectRoles } from './access.js';
+
 const developmentPermissions = [
   'view_project', 'view_milestones', 'view_us', 'add_us', 'modify_us', 'comment_us',
   'view_tasks', 'modify_task', 'comment_task', 'view_issues', 'modify_issue', 'comment_issue',
 ];
-import { projectRoles } from './access.js';
 
 const teamRoles = new Map([
   ['developer', { name: projectRoles.developer.taigaName, permissions: developmentPermissions }],
@@ -13,13 +17,6 @@ const teamRoles = new Map([
 ]);
 const pendingRoles = new Map();
 
-export class WorkError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
 function field(value, max) {
   return typeof value === 'string' && value.trim().length <= max ? value.trim() : '';
 }
@@ -28,35 +25,6 @@ function validDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false;
   const parsed = new Date(`${value}T00:00:00Z`);
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-}
-
-function errorMessage(payload) {
-  if (!payload || typeof payload !== 'object') return '';
-  if (typeof payload._error_message === 'string') return payload._error_message;
-  return Object.values(payload).flat(Infinity).find((value) => typeof value === 'string') || '';
-}
-
-async function data(call, path, options) {
-  const result = await call(path, options);
-  if (result.status >= 500) throw new WorkError(502, 'Taiga is unavailable. Try again shortly.');
-  const payload = await result.json();
-  if (!result.ok) throw new WorkError(result.status, errorMessage(payload) || 'Taiga could not complete that request.');
-  return { payload, next: result.headers.get('x-pagination-next') };
-}
-
-export async function listTaiga(call, path, query) {
-  const search = new URLSearchParams(query);
-  const records = [];
-  let page = 1;
-  while (true) {
-    search.set('page', page);
-    const { payload, next } = await data(call, `${path}?${search}`);
-    records.push(...payload);
-    if (!next) return records;
-    const nextPage = Number(new URL(next, 'http://localhost').searchParams.get('page'));
-    if (!Number.isSafeInteger(nextPage) || nextPage <= page) throw new WorkError(502, 'Taiga returned an invalid next page.');
-    page = nextPage;
-  }
 }
 
 export async function assignedProject(call, id) {

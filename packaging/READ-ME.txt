@@ -5,10 +5,12 @@ TaigAYA for Windows x64
    base URL, for example https://taiga.example.org/api/v1/.
 3. Set TAIGAYA_ADMIN_IDS to the numeric Taiga user ID of your first
    administrator. For multiple IDs, use a comma-separated list.
-   TAIGAYA_TEAM_LEAD_IDS is optional.
+   TAIGAYA_TEAM_LEAD_IDS is optional. Change TAIGAYA_DEFAULT_PASSWORD:
+   every account made with Add user starts with it, and each person
+   must pick their own password on first sign-in.
 4. Double-click Start-TaigAYA.cmd and leave its window open.
 5. Open http://localhost:9100 in your browser and sign in with your
-   Taiga account. If you set a different port, use that port instead.
+   worker ID (or username) and password. If you set a different port, use that port instead.
 
 The ZIP includes Node.js and the Excel export library. The computer
 needs access to your configured Taiga API on the internal network.
@@ -29,9 +31,10 @@ Running Taiga locally with the Docker bundle
 1. Start Docker Desktop in Linux container mode with Docker Compose.
 2. Double-click Start-Taiga.cmd. It imports the included images and
    starts Taiga on http://localhost:9000 with a fresh database.
-3. From a terminal in this folder, run Start-Taiga.cmd admin. Enter
-   the new username, email, and password when prompted. The command
-   shows the new account's numeric Taiga ID.
+3. From a terminal in this folder, run Start-Taiga.cmd admin. It
+   creates (or resets) the account "admin" with password "admin" and
+   shows its numeric Taiga ID. For another password, run
+   Start-Taiga.cmd admin <password>.
 4. Set TAIGAYA_ADMIN_IDS in taigaya.env. Keep the default API URL
    for port 9000. Start TaigAYA and use the new account to sign in.
 
@@ -43,3 +46,5 @@ Run Start-Taiga.cmd stop to stop the containers and keep their data.
 For a move to another PC, back up the Docker volumes and keep
 docker/taiga.local.env with them. It contains the generated database
 and Taiga secrets. The image archive starts a clean stack.
+
+LDAP sign-in: see docs/LDAP.md in the TaigAYA repository.

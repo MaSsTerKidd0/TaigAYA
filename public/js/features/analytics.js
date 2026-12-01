@@ -1,4 +1,5 @@
-const $ = (id) => document.getElementById(id);
+// Analytics page: mission totals, charts and Excel export.
+import { $ } from '../core/dom.js';
 const number = new Intl.NumberFormat();
 const percent = new Intl.NumberFormat(undefined, { style: 'percent' });
 

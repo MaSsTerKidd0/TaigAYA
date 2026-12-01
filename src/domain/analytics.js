@@ -1,4 +1,5 @@
-import { listTaiga, WorkError } from './project-work.js';
+import { WorkError } from '../errors.js';
+import { listTaiga } from '../taiga/client.js';
 
 function counts() {
   return { total: 0, open: 0, completed: 0, overdue: 0 };

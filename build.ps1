@@ -45,13 +45,12 @@ $output = Join-Path $dist $packageName
 $temporary = Join-Path $dist ([guid]::NewGuid().ToString() + '.tmp')
 $dockerArchive = $temporary + '.tar'
 $compression = [IO.Compression.CompressionLevel]::Optimal
-$files = @(
-    'package.json', 'server.js', 'project-work.js', 'profile-data.js', 'user-roles.js',
-    'analytics.js', 'analytics-export.js',
-    'public/index.html', 'public/dashboard.js', 'public/dashboard.css', 'public/profile.js',
-    'public/profile.css', 'public/analytics.js', 'public/analytics.css',
-    'public/avatars/software.png', 'public/avatars/avionics.png', 'public/avatars/takshaon.png',
-    'vendor/sheetjs-0.20.3.cjs', 'vendor/SHEETJS-LICENSE.txt'
+# App files: the entry point plus every file under the app folders.
+$files = @('package.json', 'server.js') + @(
+    foreach ($folder in @('src', 'shared', 'public', 'vendor')) {
+        Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot $folder) -Recurse -File |
+            ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1).Replace([IO.Path]::DirectorySeparatorChar, '/') }
+    }
 )
 $launcherFiles = @('Start-TaigAYA.cmd', 'taigaya.env', 'READ-ME.txt')
 

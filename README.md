@@ -4,14 +4,15 @@ TaigAYA is a proposed internal frontend for Taiga. The first release should make
 
 ## Features
 
-- **Sign-in with Taiga or LDAP accounts.** LDAP is optional, and local accounts still work when LDAP is down. Sessions stay on the local dashboard server. Taiga tokens never reach the browser.
+- **Sign-in with worker ID or LDAP.** People sign in with their worker ID (or `p<ID>`). LDAP is optional, and local accounts still work when LDAP is down. The sign-in screen has a System / Light / Dark theme picker. Sessions stay on the local dashboard server. Taiga tokens never reach the browser.
+- **Starting password.** New accounts get the shared starting password and must choose their own on first sign-in: more than 8 characters, at least 1 capital letter and 1 number.
 - **My projects.** Lists projects you are a member of. Team Leads and Admins can create private projects.
 - **Project dashboard.** Work-item counts, progress, filters (open, mine, needs attention, done, blocked, overdue), and status updates.
 - **Missions.** Add a mission (Taiga user story) with a title and due date. Project Leads and Team Leads can reassign missions.
 - **Team activity.** Mission status changes per project, filterable by teammate.
 - **Project members.** View the roster with each member's team. A ראש צוות picks people from their own team and makes them ראש פרויקט or מפתח. An אדמין can pick anyone. No email is typed.
 - **My team / People.** Your team's roster with role tags. Admins see the full directory.
-- **Add user.** Admins create accounts in any team with any role. Team Leads create Developers, who join the lead's team automatically. Email is optional.
+- **Add user.** Type the full name and the worker **ID**. The username is always `p<ID>`, the same as the network (LDAP) name. Admins pick any team and role. Team Leads create Developers, who join the lead's team automatically. No email or password is typed.
 - **Users & teams.** Admins create and rename teams and set each account's TaigAYA role (Developer, Team Lead, Admin) and team.
 - **My profile.** Activity by project, plus a saved theme (light, dark, or system) and preset avatar.
 - **Analytics.** Team Leads see their own team. Admins see all teams. Both can export `.xlsx` and `.xls`.
@@ -29,7 +30,7 @@ git config --global --add safe.directory G:/TaigAYA
 
 ## Roles and permissions
 
-[access.js](access.js) holds the role catalog. Each role lists capabilities, and each capability has a scope: `all` (every team) or `team` (the actor's own team). Routes and the UI check capabilities, never role names. To add a role or change what one can do, edit that file only.
+[src/domain/access.js](src/domain/access.js) holds the role catalog. Each role lists capabilities, and each capability has a scope: `all` (every team) or `team` (the actor's own team). Routes and the UI check capabilities, never role names. To add a role or change what one can do, edit that file only.
 
 Account roles show in Hebrew: `developer` is מפתח, `team-lead` is ראש צוות, `admin` is אדמין. Inside a project, a person is ראש פרויקט (Project Lead) or מפתח (Developer). Taiga keeps the English project role names.
 
@@ -46,7 +47,39 @@ TaigAYA keeps its own data in one SQLite file per Taiga API, `data/<instance>/ta
 
 #### Adding people to projects offline
 
-Taiga adds an existing account to a project by username or email. A plain username only works if the person already shares a project with the lead, so TaigAYA uses the person's stored email as Taiga's lookup key. Nobody types it, and no invitation is sent. TaigAYA learns the email when it creates the account, when the person signs in, or when a Taiga superuser Admin looks them up. Until then the picker shows the person as "must sign in once". With no email given, **Add user** stores `username@taigaya.local`, which is never mailed.
+Taiga adds an existing account to a project by username or email. A plain username only works if the person already shares a project with the lead, so TaigAYA uses the person's stored email as Taiga's lookup key. Nobody types it, and no invitation is sent. TaigAYA learns the email when it creates the account, when the person signs in, or when a Taiga superuser Admin looks them up. Until then the picker shows the person as "must sign in once". **Add user** stores `p<ID>@taigaya.local`, which is never mailed. A first LDAP sign-in replaces it with the real address.
+
+## Code layout
+
+```text
+server.js              Entry point: reads settings, starts the server
+src/
+  config.js            All environment settings, checked once
+  app.js               Wires routes, sessions and static files together
+  http/                Sessions, router, static files, JSON helpers
+  routes/              One file per area: session, projects, work-items, people, analytics, profile
+  domain/              Rules with no HTTP: roles (access.js), accounts, sign-in, projects, analytics
+  store/store.js       TaigAYA's SQLite database
+  taiga/client.js      The only code that calls the Taiga API
+shared/                Pure rules used by server and browser: password policy, worker ID
+public/
+  index.html
+  css/                 dashboard, login, profile, analytics, theme (dark)
+  js/main.js           Browser entry: wires the features
+  js/core/             api, dom, state, theme, forms, labels, teams
+  js/features/         One file per screen or dialog
+tools/                 Developer scripts (Set-TaigaAdmin.ps1)
+docs/                  LDAP guide, window layout
+```
+
+Each route file only maps URLs to domain calls. Domain files do not know about HTTP. To add a screen, add a file under `public/js/features/` with an `init…` function and call it from `main.js`.
+
+## Accounts and passwords
+
+- **Admin.** `admin` is a local Taiga superuser with a simple password, for setup. It is never forced to change it. Create or reset it with `Start-Taiga.cmd admin [password]` in the ZIP, or `./tools/Set-TaigaAdmin.ps1 [-Password admin]` for the dev stack (default password `admin`). Put its printed ID in `TAIGAYA_ADMIN_IDS`.
+- **New users.** **Add user** creates `p<ID>` with `TAIGAYA_DEFAULT_PASSWORD` from `taigaya.env`. Add user stays off until it is set. On first sign-in with that password, TaigAYA shows **Choose a new password** and blocks everything else until it is saved.
+- **Signing in with an ID.** A bare number in the sign-in box means `p<number>`. **Users & teams** search accepts an ID too.
+- **LDAP.** See [docs/LDAP.md](docs/LDAP.md). Recommended: `TAIGAYA_LOGIN_TYPE=ldap` with local fallback, so `admin` and LDAP outages still work.
 
 ## Architecture
 
@@ -114,7 +147,7 @@ TaigAYA's Taiga backend image ([packaging/taiga-back](packaging/taiga-back)) add
 - **Verified email for accounts TaigAYA creates.** Without it, Taiga stops new Team Leads from adding project members on a network without mail.
 - **A fix for the plugin's username mapping**, which crashes on first sign-in in 0.5.
 
-To turn on LDAP, set `TAIGAYA_LOGIN_TYPE=ldap` in `taigaya.env`. Fill in `docker/taiga-ldap.env` (template: [packaging/taiga-ldap.env](packaging/taiga-ldap.env)), set `LDAP_ENABLED=True`, and restart with `Start-Taiga.cmd`. Against a department Taiga, build the image with `docker build --build-arg TAIGA_BACK_IMAGE=<their image> -t taigaya/taiga-back packaging/taiga-back` and pass the same `LDAP_*` variables to `taiga-back`. With `TAIGAYA_LOGIN_TYPE=ldap` and a stock Taiga image, sign-in reports that LDAP is not set up.
+Step-by-step guide: [docs/LDAP.md](docs/LDAP.md). In short: set `TAIGAYA_LOGIN_TYPE=ldap` in `taigaya.env`. Fill in `docker/taiga-ldap.env` (template: [packaging/taiga-ldap.env](packaging/taiga-ldap.env)), set `LDAP_ENABLED=True`, and restart with `Start-Taiga.cmd`. Against a department Taiga, build the image with `docker build --build-arg TAIGA_BACK_IMAGE=<their image> -t taigaya/taiga-back packaging/taiga-back` and pass the same `LDAP_*` variables to `taiga-back`. With `TAIGAYA_LOGIN_TYPE=ldap` and a stock Taiga image, sign-in reports that LDAP is not set up.
 
 ### Portable Windows build
 

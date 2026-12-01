@@ -1,4 +1,5 @@
-import { WorkError, assignedProject } from './project-work.js';
+import { WorkError } from '../errors.js';
+import { assignedProject } from './project-work.js';
 
 const key = 'taigaya-profile';
 const settingsPath = 'user-storage/' + key;
@@ -19,7 +20,8 @@ async function payload(result, message) {
 
 export async function readPreferences(call) {
   const result = await call(settingsPath);
-  if (result.status === 404) return normalize();
+  // Nothing saved yet: the browser keeps the theme picked on the sign-in screen.
+  if (result.status === 404) return { ...normalize(), saved: false };
   return normalize((await payload(result, 'Could not load your profile settings.')).value);
 }
 
