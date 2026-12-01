@@ -4,6 +4,7 @@ import { WorkError } from './project-work.js';
 
 const usernamePattern = /^[\w.-]{1,150}$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const placeholderDomain = 'taigaya.local';
 
 function text(value) {
   return typeof value === 'string' ? value.trim() : '';
@@ -18,14 +19,16 @@ export function validateNewUser(body) {
   if (!usernamePattern.test(username)) {
     throw new WorkError(400, 'Use a username of letters, numbers, dots, dashes, or underscores.');
   }
-  if (!emailPattern.test(email) || email.length > 254) throw new WorkError(400, 'Enter a valid email address.');
+  if (email && (!emailPattern.test(email) || email.length > 254)) throw new WorkError(400, 'Enter a valid email address or leave it empty.');
   if (!fullName || fullName.length > 36 || /[<>]|https?:/i.test(fullName)) {
     throw new WorkError(400, 'Enter a full name of up to 36 characters.');
   }
   if (password.length < 8 || password.length > 256) {
     throw new WorkError(400, 'Use a starting password of at least 8 characters.');
   }
-  return { username, email, full_name: fullName, password };
+  // Taiga needs an email on every account. Offline, fill a placeholder that is
+  // never mailed; TaigAYA uses it only as Taiga's key when adding project members.
+  return { username, email: email || `${username.toLowerCase()}@${placeholderDomain}`, full_name: fullName, password };
 }
 
 function taigaMessage(payload) {

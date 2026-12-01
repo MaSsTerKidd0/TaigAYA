@@ -8,15 +8,16 @@
 
 export const roleCatalog = {
   developer: {
-    label: 'Developer',
+    label: 'מפתח',
     capabilities: {},
     assignableRoles: [],
   },
   'team-lead': {
-    label: 'Team Lead',
+    label: 'ראש צוות',
     capabilities: {
       'projects.create': 'all',
-      'projects.manageTeam': 'all',
+      // Adds ראש פרויקט and מפתחים to own projects, picked from own team only.
+      'projects.manageTeam': 'team',
       'users.create': 'team',
       'analytics.view': 'team',
       'people.view': 'team',
@@ -25,7 +26,7 @@ export const roleCatalog = {
     assignableRoles: ['developer'],
   },
   admin: {
-    label: 'Admin',
+    label: 'אדמין',
     capabilities: {
       'projects.create': 'all',
       'projects.manageTeam': 'all',
@@ -41,6 +42,13 @@ export const roleCatalog = {
 };
 
 export const roleIds = Object.keys(roleCatalog);
+
+// Roles inside a single project. The Taiga role name stays English so existing
+// memberships keep matching; the label is what people see.
+export const projectRoles = {
+  developer: { taigaName: 'Developer', label: 'מפתח' },
+  'project-lead': { taigaName: 'Project Lead', label: 'ראש פרויקט' },
+};
 
 export function isRole(role) {
   return Object.hasOwn(roleCatalog, role);

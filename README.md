@@ -9,9 +9,9 @@ TaigAYA is a proposed internal frontend for Taiga. The first release should make
 - **Project dashboard.** Work-item counts, progress, filters (open, mine, needs attention, done, blocked, overdue), and status updates.
 - **Missions.** Add a mission (Taiga user story) with a title and due date. Project Leads and Team Leads can reassign missions.
 - **Team activity.** Mission status changes per project, filterable by teammate.
-- **Project members.** View the roster with each member's team. Team Leads assign Developer or Project Lead roles and add members by email.
+- **Project members.** View the roster with each member's team. A ראש צוות picks people from their own team and makes them ראש פרויקט or מפתח. An אדמין can pick anyone. No email is typed.
 - **My team / People.** Your team's roster with role tags. Admins see the full directory.
-- **Add user.** Admins create accounts in any team with any role. Team Leads create Developers, who join the lead's team automatically.
+- **Add user.** Admins create accounts in any team with any role. Team Leads create Developers, who join the lead's team automatically. Email is optional.
 - **Users & teams.** Admins create and rename teams and set each account's TaigAYA role (Developer, Team Lead, Admin) and team.
 - **My profile.** Activity by project, plus a saved theme (light, dark, or system) and preset avatar.
 - **Analytics.** Team Leads see their own team. Admins see all teams. Both can export `.xlsx` and `.xls`.
@@ -31,15 +31,22 @@ git config --global --add safe.directory G:/TaigAYA
 
 [access.js](access.js) holds the role catalog. Each role lists capabilities, and each capability has a scope: `all` (every team) or `team` (the actor's own team). Routes and the UI check capabilities, never role names. To add a role or change what one can do, edit that file only.
 
-| Capability | Developer | Team Lead | Admin |
+Account roles show in Hebrew: `developer` is מפתח, `team-lead` is ראש צוות, `admin` is אדמין. Inside a project, a person is ראש פרויקט (Project Lead) or מפתח (Developer). Taiga keeps the English project role names.
+
+| Capability | מפתח (developer) | ראש צוות (team-lead) | אדמין (admin) |
 | --- | --- | --- | --- |
-| `projects.create`, `projects.manageTeam` | | all | all |
+| `projects.create` | | all | all |
+| `projects.manageTeam` (add ראש פרויקט and מפתחים) | | team (own team's people only) | all |
 | `users.create` | | team (new users join as Developers) | all |
 | `analytics.view` | | team | all |
 | `people.view` | own team | team | all |
 | `users.assignRole`, `users.assignTeam`, `teams.manage` | | | all |
 
-Teams live in `data/<instance>/teams.json`. Software, Avionics, and Takshaon are the defaults until an Admin adds or renames one.
+TaigAYA keeps its own data in one SQLite file per Taiga API, `data/<instance>/taigaya.db`, using Node's built-in `node:sqlite`. Nothing extra to install. It has a `teams` table and a `users` table keyed by the Taiga user id, with username, name, email, team and role. Software, Avionics, and Takshaon are the default teams until an Admin adds or renames one. Older `*.role`, `*.team`, `*.member.json` and `teams.json` files in the same folder are imported once on first start and then left alone. Back up the `.db` file (with its `-wal` file while TaigAYA runs, or stop TaigAYA first).
+
+#### Adding people to projects offline
+
+Taiga adds an existing account to a project by username or email. A plain username only works if the person already shares a project with the lead, so TaigAYA uses the person's stored email as Taiga's lookup key. Nobody types it, and no invitation is sent. TaigAYA learns the email when it creates the account, when the person signs in, or when a Taiga superuser Admin looks them up. Until then the picker shows the person as "must sign in once". With no email given, **Add user** stores `username@taigaya.local`, which is never mailed.
 
 ## Architecture
 
@@ -71,13 +78,13 @@ Open <http://localhost:9100/> and use your Taiga login. Use `-Port 9200` if you 
 
 **My projects** lists your assigned projects. Open one to reach the dashboard and **Team activity**, where you can filter real mission status changes by teammate. **My profile** shows your activity by project and lets you save a theme and preset avatar to your Taiga account.
 
-**My team** lists people who share your team identifier. Every project member can open **Project members** to see the project's roster and the teams represented there. Admins use **People** to view the full TaigAYA directory and **Users & teams** to create teams and assign each account's team and role. The directory includes people who have signed in, accounts an Admin has looked up, and users visible to the Admin through Taiga. Project membership is independent of team assignment. An Admin with Taiga project admin access can add members from any team by their Taiga account email.
+**My team** lists people who share your team identifier. Every project member can open **Project members** to see the project's roster and the teams represented there. Admins use **People** to view the full TaigAYA directory and **Users & teams** to create teams and assign each account's team and role. The directory includes people who have signed in, accounts an Admin has looked up, and users visible to the Admin through Taiga. Project membership is independent of team assignment. An Admin with Taiga project admin access can add members from any team.
 
 | Role | Workflow |
 | --- | --- |
 | Developer | Open assigned projects and add a mission with a title and due date. New missions are assigned to their creator and stored as Taiga user stories. |
 | Project Lead | Work in assigned projects and reassign missions to active project members. |
-| Team Lead | Create private projects, then use **Project members** to assign Developer and Project Lead roles on projects they administer in Taiga. Enter a registered user's Taiga email to add them directly. Taiga creates a pending invitation for an unregistered email. Use **Add user** on **My team** to create Developers in your team, and **Analytics** for your team's missions. |
+| Team Lead | Create private projects with a description, then use **Project members** to pick people from your team and make them ראש פרויקט or מפתח. Use **Add user** on **My team** to create Developers in your team, and **Analytics** for your team's missions. |
 | Admin | Use **Users & teams** to create teams, add users in any team and role, and change an account's role or team. **Analytics** covers all teams. Admins also have the Team Lead workflow. |
 
 **New project** shows only for the Team Lead and Admin TaigAYA roles. The per-project Project Lead role does not grant it. If an Admin changes your role while you are signed in, reload the page to pick up the change.
@@ -86,7 +93,7 @@ Open <http://localhost:9100/> and use your Taiga login. Use `-Port 9200` if you 
 
 The local **Development Workflow** project is available for trying the workflows. Sign in as `taigaya-dev` for Admin. The **Project Lead** and **Developer** accounts are in `upstream/taigaya-workflow-logins.json`. For the local Taiga stack, the launcher reads `upstream/taigaya-admin-ids.txt` and `upstream/taigaya-team-lead-ids.txt` as defaults.
 
-Create user accounts with **Add user**, through LDAP sign-in, or in Taiga. An account created elsewhere starts with the Developer role in TaigAYA and gains project access through Taiga project membership. A Team Lead can assign the Project Lead role for a specific project. Account role changes made in **User roles** persist under `data/` and are scoped to the configured API URL. Back up `data/` with the dashboard configuration. The Admin IDs set at launch are protected from changes in the UI.
+Create user accounts with **Add user**, through LDAP sign-in, or in Taiga. An account created elsewhere starts with the Developer role in TaigAYA and gains project access through Taiga project membership. A Team Lead can assign the Project Lead role for a specific project. Account role and team changes made in **Users & teams** persist in `data/<instance>/taigaya.db`, scoped to the configured API URL. Back up `data/` with the dashboard configuration. The Admin IDs set at launch are protected from changes in the UI.
 
 Point the launcher at the department API with its own Taiga user IDs:
 

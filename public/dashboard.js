@@ -14,7 +14,11 @@ const filterTitles = {
 };
 const dateFormatter = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 const pageSize = 8;
-const roleLabels = { developer: 'Developer', 'team-lead': 'Team Lead', admin: 'Admin' };
+// Display names only; ids match access.js.
+const roleLabels = { developer: 'מפתח', 'team-lead': 'ראש צוות', admin: 'אדמין' };
+// Taiga project role name -> label. Taiga keeps the English names.
+const projectRoleLabels = { Developer: 'מפתח', 'Project Lead': 'ראש פרויקט' };
+const projectRoleLabel = (name) => projectRoleLabels[name] || name;
 const state = {
   user: null, projects: [], project: null, items: [], filter: 'all', page: 1,
   load: null, detailLoad: null, selected: null, saving: false, view: 'projects',
@@ -236,7 +240,7 @@ function sortItems(items) {
 function renderProject() {
   $('project-title').textContent = state.project.name;
   $('account-role').textContent = state.user.can_create_projects ? state.user.role_label
-    : state.project.members?.find((member) => member.id === state.user.id)?.role_name || 'Project member';
+    : projectRoleLabel(state.project.members?.find((member) => member.id === state.user.id)?.role_name) || 'Project member';
   $('team-activity').hidden = !state.project.my_permissions?.includes('view_us');
   $('new-mission').hidden = !enabledTypes(state.project).includes('userstories') ||
     !state.project.my_permissions?.some((permission) => ['add_us', 'add_us_to_project'].includes(permission));
@@ -387,7 +391,7 @@ function renderPeople() {
   $('people-list').replaceChildren(...visible.map((person) => {
     const row = node('li', 'team-member');
     const identity = node('div');
-    identity.append(node('strong', '', person.name), node('span', 'muted', '@' + person.username));
+    identity.append(node('strong', '', person.name), node('span', 'muted', '@' + person.username + ' · ID ' + person.id));
     const tags = node('span', 'team-tags');
     if (person.role && person.role !== 'developer') tags.append(node('span', 'role-tag', roleLabels[person.role] || person.role));
     tags.append(teamTag(person.team));
@@ -744,7 +748,7 @@ $('project-form').addEventListener('submit', (event) => {
   });
 });
 
-const teamChoices = [['developer', 'Developer'], ['project-lead', 'Project Lead']];
+const teamChoices = [['developer', 'Developer'], ['project-lead', 'Project Lead']]; // [id, Taiga role name]
 
 async function renderTeam(project) {
   const canManage = state.project.can_manage_team;
@@ -755,7 +759,7 @@ async function renderTeam(project) {
     const info = node('div');
     const tags = node('span', 'team-tags');
     tags.append(node('span', 'muted',
-      [member.role, member.admin && 'Project admin', member.pending && 'Invitation pending'].filter(Boolean).join(' · ')));
+      [projectRoleLabel(member.role), member.admin && 'Project admin', member.pending && 'Invitation pending'].filter(Boolean).join(' · ')));
     if (!member.pending) tags.append(teamTag(member.team));
     info.append(node('strong', '', member.name), tags);
     row.append(info);
@@ -767,7 +771,7 @@ async function renderTeam(project) {
     roles.setAttribute('aria-label', `Role for ${member.name}`);
     const current = teamChoices.find(([, label]) => label === member.role)?.[0] || '';
     if (!current) roles.add(new Option('Choose a role', ''));
-    for (const [value, label] of teamChoices) roles.add(new Option(label, value));
+    for (const [value, name] of teamChoices) roles.add(new Option(projectRoleLabel(name), value));
     roles.value = current;
     const save = node('button', 'secondary', 'Save');
     save.disabled = true;
@@ -784,6 +788,38 @@ async function renderTeam(project) {
     row.append(form);
     return row;
   }));
+  if (canManage) await renderCandidates(project, members);
+}
+
+// People the actor may add: own team for ראש צוות, everyone for אדמין.
+async function renderCandidates(project, members) {
+  const { data } = await request(`/api/projects/${project}/candidates`);
+  if (state.project?.id !== project || !$('team-dialog').open) return;
+  const onProject = new Set(members.map((member) => member.userId));
+  const people = data.people.filter((person) => !onProject.has(person.id));
+  const picker = $('team-person');
+  const groups = new Map();
+  for (const person of people) {
+    const key = teamLabel(person.team) || 'No team';
+    if (!groups.has(key)) groups.set(key, []);
+    const option = new Option(person.name + ' (@' + person.username + ')' + (person.ready ? '' : ' · must sign in once'), person.id);
+    option.disabled = !person.ready;
+    groups.get(key).push(option);
+  }
+  picker.replaceChildren(new Option(people.length ? 'Choose a person' : 'Everyone is already on this project', ''));
+  for (const [label, options] of groups) {
+    if (data.scope === 'team') {
+      picker.append(...options);
+    } else {
+      const group = document.createElement('optgroup');
+      group.label = label;
+      group.append(...options);
+      picker.append(group);
+    }
+  }
+  picker.value = '';
+  $('team-person-label').textContent = data.scope === 'team' ? 'Person from ' + (teamLabel(data.team) || 'your team') : 'Person';
+  $('team-form').querySelector('button[type="submit"]').disabled = !people.some((person) => person.ready);
 }
 
 async function openTeam() {
@@ -807,9 +843,9 @@ $('team-form').addEventListener('submit', (event) => {
   event.preventDefault();
   submitForm(event.currentTarget, 'team-error', async (values) => {
     const project = state.project.id;
-    const { data } = await request(`/api/projects/${project}/team`, { method: 'POST', body: values });
-    $('team-email').value = '';
-    message($('team-status'), data.pending ? 'Taiga created an invitation. The person will appear as pending until they accept.' : 'Project member assigned.');
+    await request(`/api/projects/${project}/team`, { method: 'POST', body: { userId: Number(values.userId), role: values.role } });
+    const name = $('team-person').selectedOptions[0]?.textContent.split(' (@')[0] || 'Person';
+    message($('team-status'), name + ' added as ' + projectRoleLabel(teamChoices.find(([id]) => id === values.role)?.[1]) + '.');
     await renderTeam(project);
   });
 });
@@ -943,7 +979,7 @@ function openUserForm() {
   $('new-user-team').disabled = fixedTeam;
   $('new-user-role').disabled = fixedTeam;
   $('user-context').textContent = fixedTeam
-    ? 'The new user joins your team, ' + (teamLabel(state.user.team) || 'your team') + ', as a Developer.'
+    ? 'The new user joins your team, ' + (teamLabel(state.user.team) || 'your team') + ', as ' + roleLabels.developer + '.'
     : 'Choose the team and TaigAYA role. The user signs in with this username and starting password.';
   const filter = $('people-filter').value;
   if (!fixedTeam && state.view === 'people' && filter !== 'all' && filter !== 'unassigned') {

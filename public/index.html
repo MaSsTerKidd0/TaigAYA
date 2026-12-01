@@ -126,7 +126,7 @@
             <p id="role-result" role="status" class="muted" hidden></p>
             <form id="role-edit" class="account-role-controls" hidden>
               <div class="form-field"><label for="role-choice">TaigAYA role</label><select id="role-choice" name="role">
-                <option value="developer">Developer</option><option value="team-lead">Team Lead</option><option value="admin">Admin</option>
+                <option value="developer">מפתח</option><option value="team-lead">ראש צוות</option><option value="admin">אדמין</option>
               </select></div>
               <button type="submit" class="primary" id="role-save">Save role</button>
             </form>
@@ -311,14 +311,14 @@
       <input id="new-user-name" name="full_name" maxlength="36" required autocomplete="off">
       <label for="new-user-username">Username</label>
       <input id="new-user-username" name="username" maxlength="150" required pattern="[A-Za-z0-9_.\-]+" autocomplete="off" autocapitalize="none" spellcheck="false">
-      <label for="new-user-email">Email</label>
-      <input id="new-user-email" name="email" type="email" maxlength="254" required autocomplete="off">
+      <label for="new-user-email">Email <span class="muted">(optional)</span></label>
+      <input id="new-user-email" name="email" type="email" maxlength="254" autocomplete="off" placeholder="Leave empty to use username@taigaya.local">
       <label for="new-user-password">Starting password</label>
       <input id="new-user-password" name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password">
       <div class="form-row" id="user-placement">
         <div class="form-field"><label for="new-user-team">Team</label><select id="new-user-team" name="team"><option value="">No team</option></select></div>
         <div class="form-field"><label for="new-user-role">TaigAYA role</label><select id="new-user-role" name="role">
-          <option value="developer">Developer</option><option value="team-lead">Team Lead</option><option value="admin">Admin</option>
+          <option value="developer">מפתח</option><option value="team-lead">ראש צוות</option><option value="admin">אדמין</option>
         </select></div>
       </div>
       <p id="user-error" class="error" role="alert" hidden></p>
@@ -332,11 +332,11 @@
     <p id="team-status" class="muted" role="status" hidden></p>
     <ul id="team-members" class="team-members"></ul>
     <form id="team-form" class="action-form">
-      <label for="team-email">Taiga account email</label>
-      <input id="team-email" name="email" type="email" maxlength="254" required>
+      <label for="team-person" id="team-person-label">Person</label>
+      <select id="team-person" name="userId" required><option value="">Loading people…</option></select>
       <label for="team-role">Project role</label>
-      <select id="team-role" name="role"><option value="developer">Developer</option><option value="project-lead">Project Lead</option></select>
-      <div class="form-actions"><button type="submit" class="primary">Assign to project</button></div>
+      <select id="team-role" name="role"><option value="developer">מפתח</option><option value="project-lead">ראש פרויקט</option></select>
+      <div class="form-actions"><button type="submit" class="primary">Add to project</button></div>
     </form>
     <p id="team-error" class="error" role="alert" hidden></p>
   </dialog>

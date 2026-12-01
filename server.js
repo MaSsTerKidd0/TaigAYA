@@ -40,6 +40,7 @@ const subdomainHost = new RegExp(`^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.localh
 const allowedReads = /^(users\/me|projects(?:\/\d+)?|(?:userstories|tasks|issues)(?:\/\d+)?)$/;
 const allowedWrites = /^(userstories|tasks|issues)\/\d+$/;
 const teamRoute = /^projects\/(\d+)\/team(?:\/(\d+))?$/;
+const candidatesRoute = /^projects\/([1-9]\d*)\/candidates$/;
 const projectMembersRoute = /^projects\/([1-9]\d*)\/members$/;
 const missionRoute = /^projects\/(\d+)\/missions$/;
 const activityRoute = /^projects\/([1-9]\d*)\/activity$/;
@@ -150,6 +151,7 @@ const server = createServer(async (request, response) => {
     const method = request.method;
     const team = path.match(teamRoute);
     const teamAction = team && ((!team[2] && ['GET', 'POST'].includes(method)) || (team[2] && method === 'PATCH'));
+    const candidates = method === 'GET' && path.match(candidatesRoute);
     const projectMembers = method === 'GET' && path.match(projectMembersRoute);
     const people = method === 'GET' && path === 'people';
     const mission = method === 'POST' && path.match(missionRoute);
@@ -166,7 +168,7 @@ const server = createServer(async (request, response) => {
     const teamEdit = method === 'PATCH' && path.match(teamEditRoute);
     const userCreate = method === 'POST' && path === 'users';
     if (!(method === 'GET' && allowedReads.test(path)) && !(method === 'PATCH' && allowedWrites.test(path)) &&
-        !teamAction && !projectMembers && !people && !create && !activity && !preferences &&
+        !teamAction && !candidates && !projectMembers && !people && !create && !activity && !preferences &&
         !accountLookup && !accountRole && !accountTeam && !analytics && !analyticsExport &&
         !teamList && !teamCreate && !teamEdit && !userCreate) {
       return json(response, 404, { message: 'Page not found.' });
@@ -234,12 +236,18 @@ const server = createServer(async (request, response) => {
       }
       const appRole = await roleStore.roleFor(session.id);
       const user = { id: session.id, role: appRole, can: (capability) => can(appRole, capability) };
+      if (candidates) {
+        // Make sure the actor administers this project before listing people.
+        await manageTeam(call, user, Number(candidates[1]), 'GET');
+        return json(response, 200, await roleStore.memberCandidates(call, session.id));
+      }
       if (teamAction) {
         const body = method === 'GET' ? undefined : await readJson(request).catch(() => null);
-        const result = await manageTeam(call, user, Number(team[1]), method, Number(team[2]), body);
+        const target = method === 'POST' ? await roleStore.memberTarget(call, session.id, Number(body?.userId)) : undefined;
+        const result = await manageTeam(call, user, Number(team[1]), method, Number(team[2]), body, target);
         if (method !== 'GET') return json(response, 200, result);
-        const roster = await Promise.all(result.map(async (member) => ({
-          ...member, team: await roleStore.teamFor(member.userId),
+        const roster = await Promise.all(result.map(async ({ email, ...member }) => ({
+          ...member, name: member.name === email ? 'Invitation' : member.name, team: await roleStore.teamFor(member.userId),
         })));
         return json(response, 200, roster);
       }

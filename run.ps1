@@ -95,7 +95,7 @@ $previous = @{}
 foreach ($name in $settings.Keys) { $previous[$name] = Get-Item -LiteralPath "Env:$name" -ErrorAction SilentlyContinue }
 try {
     foreach ($name in $settings.Keys) { Set-Item -LiteralPath "Env:$name" -Value ([string]$settings[$name]) }
-    & $node.Source (Join-Path $PSScriptRoot 'server.js')
+    & $node.Source --disable-warning=ExperimentalWarning (Join-Path $PSScriptRoot 'server.js')
     $exitCode = $LASTEXITCODE
 } finally {
     foreach ($name in $settings.Keys) {

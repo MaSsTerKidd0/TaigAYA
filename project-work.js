@@ -2,10 +2,12 @@ const developmentPermissions = [
   'view_project', 'view_milestones', 'view_us', 'add_us', 'modify_us', 'comment_us',
   'view_tasks', 'modify_task', 'comment_task', 'view_issues', 'modify_issue', 'comment_issue',
 ];
+import { projectRoles } from './access.js';
+
 const teamRoles = new Map([
-  ['developer', { name: 'Developer', permissions: developmentPermissions }],
+  ['developer', { name: projectRoles.developer.taigaName, permissions: developmentPermissions }],
   ['project-lead', {
-    name: 'Project Lead',
+    name: projectRoles['project-lead'].taigaName,
     permissions: [...developmentPermissions, 'add_milestone', 'modify_milestone', 'add_task', 'add_issue'],
   }],
 ]);
@@ -127,7 +129,10 @@ async function ensureRole(call, project, key) {
   return pendingRoles.get(lock);
 }
 
-export async function manageTeam(call, user, projectId, method, memberId, body) {
+// `target` (POST only) is a person resolved by the role store: { id, name, email }.
+// The email is only Taiga's lookup key; nobody types it, and no invitation is sent
+// because the account already exists.
+export async function manageTeam(call, user, projectId, method, memberId, body, target) {
   if (!user.can('projects.manageTeam')) throw new WorkError(403, 'Only Team Leads and Admins can assign the project team.');
   const project = await assignedProject(call, projectId);
   if (!project.i_am_admin) throw new WorkError(403, 'Taiga project admin access is required to assign the team.');
@@ -141,7 +146,7 @@ export async function manageTeam(call, user, projectId, method, memberId, body) 
   });
 
   const role = body?.role;
-  if (!teamRoles.has(role)) throw new WorkError(400, 'Choose Developer or Project Lead.');
+  if (!teamRoles.has(role)) throw new WorkError(400, 'Choose a project role.');
   if (method === 'PATCH') {
     const member = members.find((entry) => entry.id === memberId);
     if (!member) throw new WorkError(404, 'That member does not belong to this project.');
@@ -153,14 +158,18 @@ export async function manageTeam(call, user, projectId, method, memberId, body) 
     return { saved: true };
   }
 
-  const email = field(body.email, 254);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new WorkError(400, 'Enter a Taiga account email.');
-  if (members.some((entry) => (entry.user_email || entry.email)?.toLowerCase() === email.toLowerCase())) {
-    throw new WorkError(409, 'This person is already on the project. Change their role in the team list.');
+  if (!target?.email) throw new WorkError(400, 'Choose a person to add.');
+  if (members.some((entry) => entry.user === target.id)) {
+    throw new WorkError(409, `${target.name} is already on the project. Change their role in the list.`);
   }
   const roleId = await ensureRole(call, projectId, role);
   const { payload } = await data(call, 'memberships/bulk_create', {
-    method: 'POST', body: { project_id: projectId, bulk_memberships: [{ username: email, role_id: roleId }] },
+    method: 'POST', body: { project_id: projectId, bulk_memberships: [{ username: target.email, role_id: roleId }] },
   });
-  return { pending: !payload[0]?.user };
+  if (payload[0]?.user !== target.id) {
+    // Never leave an email invitation behind on an offline network.
+    if (payload[0]?.id) await call(`memberships/${payload[0].id}`, { method: 'DELETE' }).catch(() => {});
+    throw new WorkError(409, `Taiga could not match ${target.name}'s account. Ask them to sign in to TaigAYA again.`);
+  }
+  return { added: target.id };
 }

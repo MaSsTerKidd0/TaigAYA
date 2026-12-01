@@ -1,16 +1,11 @@
-import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WorkError, listTaiga } from './project-work.js';
-import { isRole, placementFor, roleCatalog, scopeOf } from './access.js';
+import { isRole, placementFor, roleCatalog, roleIds, scopeOf } from './access.js';
 import { registerTaigaUser, validateNewUser } from './accounts.js';
+import { openStore } from './store.js';
 
-const defaultTeams = [
-  { id: 'software', name: 'Software' },
-  { id: 'avionics', name: 'Avionics' },
-  { id: 'takshaon', name: 'Takshaon' },
-];
 const reservedTeamIds = new Set(['all', 'unassigned', 'no-team', 'none']);
 
 function configuredIds(variable) {
@@ -49,91 +44,42 @@ export function createRoleStore(upstream) {
   if (identity.href === 'http://127.0.0.1:9000/api/v1/') identity.hostname = 'localhost';
   const instance = createHash('sha256').update(identity.href).digest('hex');
   const directory = join(process.env.TAIGAYA_ROLE_DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url)), instance);
-  const roleFile = (id) => join(directory, String(id) + '.role');
-  const teamFile = (id) => join(directory, String(id) + '.team');
-  const personFile = (id) => join(directory, String(id) + '.member.json');
-  const teamsFile = join(directory, 'teams.json');
-  let teamsQueue = Promise.resolve();
-
-  async function readOptional(file) {
-    try {
-      return await readFile(file, 'utf8');
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-      return null;
-    }
-  }
-
-  async function persist(file, content, authorize) {
-    await mkdir(directory, { recursive: true });
-    const temporary = join(directory, randomUUID() + '.tmp');
-    try {
-      await writeFile(temporary, content + '\n', { flag: 'wx', mode: 0o600 });
-      if (authorize) await authorize();
-      await rename(temporary, file);
-    } finally {
-      await rm(temporary, { force: true });
-    }
-  }
+  const store = openStore(directory, roleIds);
 
   // Teams --------------------------------------------------------------------
 
   async function listTeams() {
-    const contents = await readOptional(teamsFile);
-    if (contents === null) return defaultTeams.map((team) => ({ ...team }));
-    let teams;
-    try {
-      teams = JSON.parse(contents);
-    } catch {
-      throw new WorkError(503, 'The team list could not be read.');
-    }
-    if (!Array.isArray(teams)) throw new WorkError(503, 'The team list could not be read.');
-    return teams.filter((team) => typeof team?.id === 'string' && typeof team?.name === 'string');
+    return store.listTeams();
   }
 
-  async function teamIds() {
-    return new Set((await listTeams()).map((team) => team.id));
-  }
-
-  // Serialize team-list writes so two Admins cannot overwrite each other.
-  function updateTeams(change) {
-    const next = teamsQueue.then(async () => {
-      const teams = await listTeams();
-      const result = change(teams);
-      await persist(teamsFile, JSON.stringify(teams, null, 2));
-      return result;
-    });
-    teamsQueue = next.catch(() => {});
-    return next;
+  function existingTeam(team) {
+    if (team === null) return null;
+    if (typeof team !== 'string' || !store.team(team)) throw new WorkError(400, 'Choose an existing team or No team.');
+    return team;
   }
 
   async function createTeam(call, actorId, body) {
     await requireCapability(call, actorId, 'teams.manage', 'Only an Admin can manage teams.');
     const name = teamName(body?.name);
-    return updateTeams((teams) => {
-      if (teams.some((team) => team.name.toLowerCase() === name.toLowerCase())) {
-        throw new WorkError(409, 'A team with this name already exists.');
-      }
+    return store.transaction(() => {
+      if (store.teamByName(name)) throw new WorkError(409, 'A team with this name already exists.');
       const base = slug(name);
       let id = reservedTeamIds.has(base) ? base + '-team' : base;
-      for (let suffix = 2; teams.some((team) => team.id === id); suffix++) id = `${base}-${suffix}`;
-      const team = { id, name };
-      teams.push(team);
-      return team;
+      for (let suffix = 2; store.team(id); suffix++) id = `${base}-${suffix}`;
+      store.addTeam(id, name);
+      return { id, name };
     });
   }
 
   async function renameTeam(call, actorId, teamId, body) {
     await requireCapability(call, actorId, 'teams.manage', 'Only an Admin can manage teams.');
     const name = teamName(body?.name);
-    return updateTeams((teams) => {
-      const team = teams.find((entry) => entry.id === teamId);
-      if (!team) throw new WorkError(404, 'That team no longer exists.');
-      if (teams.some((entry) => entry !== team && entry.name.toLowerCase() === name.toLowerCase())) {
-        throw new WorkError(409, 'A team with this name already exists.');
-      }
-      team.name = name;
-      return { ...team };
+    return store.transaction(() => {
+      if (!store.team(teamId)) throw new WorkError(404, 'That team no longer exists.');
+      const clash = store.teamByName(name);
+      if (clash && clash.id !== teamId) throw new WorkError(409, 'A team with this name already exists.');
+      store.renameTeam(teamId, name);
+      return { id: teamId, name };
     });
   }
 
@@ -142,16 +88,15 @@ export function createRoleStore(upstream) {
   async function roleFor(id) {
     if (!positiveId(id)) throw new WorkError(400, 'Invalid Taiga user ID.');
     if (adminIds.has(id)) return 'admin';
-    const role = (await readOptional(roleFile(id)))?.trim();
-    if (role === undefined) return teamLeadIds.has(id) ? 'team-lead' : 'developer';
+    const role = store.user(id)?.role;
+    if (!role) return teamLeadIds.has(id) ? 'team-lead' : 'developer';
     if (!isRole(role)) throw new WorkError(503, 'The account role could not be read.');
     return role;
   }
 
   async function teamFor(id) {
     if (!positiveId(id)) return null;
-    const team = (await readOptional(teamFile(id)))?.trim();
-    return team && (await teamIds()).has(team) ? team : null;
+    return store.user(id)?.team ?? null;
   }
 
   async function actorFor(id) {
@@ -162,25 +107,11 @@ export function createRoleStore(upstream) {
     return { id: user.id, username: user.username, name: user.full_name_display || user.full_name || user.username };
   }
 
+  // Taiga only returns an email to the user themself or a Taiga superuser.
   async function remember(user) {
     if (!positiveId(user.id) || !user.is_active || typeof user.username !== 'string') return;
-    const identity = JSON.stringify(identityOf(user));
-    const file = personFile(user.id);
-    if ((await readOptional(file))?.trim() !== identity) await persist(file, identity);
-  }
-
-  async function tracked() {
-    let files;
-    try {
-      files = await readdir(directory);
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-      return [];
-    }
-    return (await Promise.all(files.filter((file) => /^[1-9]\d*\.member\.json$/.test(file)).map(async (file) => {
-      const contents = await readOptional(join(directory, file));
-      return contents ? JSON.parse(contents) : null;
-    }))).filter(Boolean);
+    const email = typeof user.email === 'string' && user.email.includes('@') ? user.email : null;
+    store.saveIdentity({ ...identityOf(user), email });
   }
 
   async function verifyActor(call, actorId) {
@@ -196,35 +127,62 @@ export function createRoleStore(upstream) {
     return scope;
   }
 
+  async function person(row) {
+    return {
+      id: row.id, username: row.username, name: row.name || row.username,
+      team: row.team ?? null, role: await roleFor(row.id),
+    };
+  }
+
   async function directoryFor(call, actorId) {
     const role = await roleFor(actorId);
     const all = scopeOf(role, 'people.view') === 'all';
     const actor = await verifyActor(call, actorId);
+    await remember(actor);
     const team = await teamFor(actorId);
-    const teams = await listTeams();
+    const teams = store.listTeams();
     if (!all && !team) return { admin: all, role, team, teams, members: [] };
-    const known = await tracked();
-    const members = new Map(known.map((person) => [person.id, person]));
-    members.set(actorId, identityOf(actor));
     if (all) {
-      const visible = await listTaiga(call, 'users', {});
-      for (const user of visible) {
-        if (positiveId(user.id) && user.is_active) members.set(user.id, identityOf(user));
+      for (const user of await listTaiga(call, 'users', {})) {
+        if (positiveId(user.id) && user.is_active) await remember(user);
       }
     }
-    const people = await Promise.all([...members.values()].map(async (person) => ({
-      ...person, team: await teamFor(person.id), role: await roleFor(person.id),
-    })));
-    const scoped = all ? people : people.filter((person) => person.team === team);
-    scoped.sort((first, second) => first.name.localeCompare(second.name) || first.username.localeCompare(second.username));
-    return { admin: all, role, team, teams, members: scoped };
+    const rows = (all ? store.users() : store.usersInTeam(team)).filter((row) => row.username);
+    const members = await Promise.all(rows.map(person));
+    members.sort((first, second) => first.name.localeCompare(second.name) || first.username.localeCompare(second.username));
+    return { admin: all, role, team, teams, members };
+  }
+
+  // People an actor may add to a project: own team for a Team Lead, everyone for an Admin.
+  async function memberCandidates(call, actorId) {
+    const scope = await requireCapability(call, actorId, 'projects.manageTeam', 'Only Team Leads and Admins can assign the project team.');
+    const team = await teamFor(actorId);
+    if (scope === 'team' && !team) throw new WorkError(400, 'Ask an Admin to assign you to a team before adding project members.');
+    const rows = (scope === 'all' ? store.users() : store.usersInTeam(team)).filter((row) => row.username);
+    const people = await Promise.all(rows.map(async (row) => ({ ...(await person(row)), ready: Boolean(row.email) })));
+    people.sort((first, second) => (first.team || '~').localeCompare(second.team || '~') || first.name.localeCompare(second.name));
+    return { scope, team, people };
+  }
+
+  // Resolve a picked user to the key Taiga needs. Throws if outside the actor's scope.
+  async function memberTarget(call, actorId, userId) {
+    if (!positiveId(userId)) throw new WorkError(400, 'Choose a person to add.');
+    const scope = await requireCapability(call, actorId, 'projects.manageTeam', 'Only Team Leads and Admins can assign the project team.');
+    const row = store.user(userId);
+    if (!row?.username) throw new WorkError(404, 'This person is not known to TaigAYA yet. Ask them to sign in once.');
+    if (scope === 'team' && row.team !== await teamFor(actorId)) {
+      throw new WorkError(403, 'You can only add members of your own team.');
+    }
+    if (!row.email) throw new WorkError(409, `${row.name || row.username} must sign in to TaigAYA once before joining a project.`);
+    return { id: row.id, username: row.username, name: row.name || row.username, email: row.email };
   }
 
   async function describe(user, actorId) {
+    const stored = store.user(user.id);
     return {
       ...identityOf(user),
       role: await roleFor(user.id),
-      team: await teamFor(user.id),
+      team: stored?.team ?? null,
       editable: !adminIds.has(user.id) && user.id !== actorId,
     };
   }
@@ -246,23 +204,14 @@ export function createRoleStore(upstream) {
     return target;
   }
 
-  async function assertCapability(actorId, capability) {
-    if (!scopeOf(await roleFor(actorId), capability)) throw new WorkError(403, 'Only an Admin can change account access.');
-  }
-
-  async function validTeam(team) {
-    if (team === null) return null;
-    if (typeof team !== 'string' || !(await teamIds()).has(team)) throw new WorkError(400, 'Choose an existing team or No team.');
-    return team;
-  }
-
   async function assignTeam(call, actorId, targetId, body) {
     await requireCapability(call, actorId, 'users.assignTeam', 'Only an Admin can change account teams.');
     if (!positiveId(targetId) || body?.team === undefined) throw new WorkError(400, 'Choose a team or No team.');
-    const team = await validTeam(body.team);
+    const team = existingTeam(body.team);
     const target = await verifyTarget(call, targetId, body.username);
     await remember(target);
-    await persist(teamFile(targetId), team ?? '', () => assertCapability(actorId, 'users.assignTeam'));
+    if (!scopeOf(await roleFor(actorId), 'users.assignTeam')) throw new WorkError(403, 'Only an Admin can change account access.');
+    store.setTeam(targetId, team);
     return describe(target, actorId);
   }
 
@@ -276,7 +225,8 @@ export function createRoleStore(upstream) {
     }
     const target = await verifyTarget(call, targetId, body.username);
     await remember(target);
-    await persist(roleFile(targetId), body.role, () => assertCapability(actorId, 'users.assignRole'));
+    if (!scopeOf(await roleFor(actorId), 'users.assignRole')) throw new WorkError(403, 'Only an Admin can change account access.');
+    store.setRole(targetId, body.role);
     return describe(target, actorId);
   }
 
@@ -290,16 +240,18 @@ export function createRoleStore(upstream) {
       team: body?.team === undefined || body?.team === '' ? null : body.team,
       role: body?.role,
     }, (status, text) => new WorkError(status, text));
-    placement.team = await validTeam(placement.team);
+    placement.team = existingTeam(placement.team);
     const user = await registerTaigaUser(register, fields);
-    await remember(user);
-    await persist(roleFile(user.id), placement.role);
-    await persist(teamFile(user.id), placement.team ?? '');
+    store.transaction(() => {
+      store.saveIdentity({ ...identityOf(user), email: fields.email });
+      store.setRole(user.id, placement.role);
+      store.setTeam(user.id, placement.team);
+    });
     return { ...(await describe(user, actorId)), createdBy: roleCatalog[actor.role].label };
   }
 
   return {
     roleFor, teamFor, actorFor, remember, directoryFor, requireCapability, lookup, assign, assignTeam,
-    listTeams, createTeam, renameTeam, createUser,
+    listTeams, createTeam, renameTeam, createUser, memberCandidates, memberTarget,
   };
 }
